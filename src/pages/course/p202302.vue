@@ -5,7 +5,7 @@
         <a-col :span="4"></a-col>
         <a-col :span="12">
           <div class="bgImg">
-            <div class="banner_title">AIC国际会议<span class="banner_search"><img src="/icons/search.svg" />查看原文</span>
+            <div class="banner_title">国际色彩协会(AIC)大会<span class="banner_search"><img src="/icons/search.svg" />查看原文</span>
             </div>
             <div class="banner_tips">2023/11/29</div>
           </div>
@@ -51,7 +51,7 @@ export default {
 .banner {
   width: 100%;
   height: 20rem;
-  background: url('../../../public/bgImg/artical_banner.png') white top / cover no-repeat;
+  background: url('../../../public/bgImg/artical_banner.webp') white top / cover no-repeat;
   display: flex;
   align-items: center;
 

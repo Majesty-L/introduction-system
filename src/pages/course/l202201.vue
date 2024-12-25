@@ -5,7 +5,7 @@
         <a-col :span="4"></a-col>
         <a-col :span="12">
           <div class="bgImg">
-            <div class="banner_title">《色光协奏曲》<span class="banner_search"><img src="/icons/search.svg" />查看原文</span></div>
+            <div class="banner_title">色光协奏曲<span class="banner_search"><img src="/icons/search.svg" />查看原文</span></div>
             <div class="banner_tips">2022/03</div>
           </div>
         </a-col>
@@ -17,7 +17,7 @@
         <div class="img-tip">▲我们都有小陀螺！</div>
       </div>
       <div class="text">
-        <p>在儿童绘本、美术教材中，色彩和光都是令儿童产生好奇的事物，也是他们生活中不可或缺的存在。那么，光是什么，色光又是什么？围绕着这样的疑问，2022年3月，儿童色彩美育研究团队与东茅街小学通力合作的色彩教育系列课程——《色光协奏曲》开讲。</p>
+        <p>在儿童绘本、美术教材中，色彩和光都是令儿童产生好奇的事物，也是他们生活中不可或缺的存在。那么，光是什么，色光又是什么？围绕着这样的疑问，2022年3月，儿童色彩美育研究团队与东茅街小学通力合作的色彩教育系列课程——色光协奏曲开讲。</p>
         <p>课程听众是东茅街小学二年级的小朋友，在黄茜老师、温凯翔老师的引导下，他们对色彩和色光进行了一系列实验，观察并了解了色光混合原理与色料混合原理，还进行了绘画点彩。通过以上的操作与学习，他们一起探索了色与光的奥秘。本次课程需要的工具有三原色透光板、白光手电筒、排笔、清洗桶、丙烯颜料、本色陀螺等等，孩子们在老师的帮助下，认真地完成了准备工作。</p>
       </div>
       <div class="center-block-img">
@@ -81,7 +81,7 @@ export default {
 .banner {
   width: 100%;
   height: 20rem;
-  background: url('../../../public/bgImg/artical_banner.png') white top / cover no-repeat;
+  background: url('../../../public/bgImg/artical_banner.webp') white top / cover no-repeat;
   display: flex;
   align-items: center;
   .bgImg {

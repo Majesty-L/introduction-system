@@ -1,6 +1,6 @@
 <template>
   <a-layout>
-    <div class="trains-container">
+    <div class="trains-container" id="课程介绍">
       <div class="banner">
         <a-row>
           <a-col :span="2"></a-col>
@@ -13,7 +13,23 @@
         </a-row>
       </div>
       <div class="train_list">
-        <div class="history">
+
+        <div class="history" id="进行中">
+          <div class="title" v-if="on_going.length>0">
+            进行中
+          </div>
+          <!-- <div class="year">伙伴招募</div> -->
+          <div class="trains">
+            <div v-for="item,index in on_going" :key="index" class="train">
+              <img :src="item.img" alt="" @click="openCourse(item.url)">
+              <p class="first-line"><b>{{ item.title }}</b></p>
+              <p class="second-line">{{ item.type }}  {{ item.time }}</p>
+            </div>
+          </div>
+         
+        </div>
+
+        <div class="history" id="历史课程回顾">
           <div class="title">
             历史课程回顾
           </div>
@@ -35,7 +51,7 @@
           </div>
         </div>
       </div>
-      <div class="callback">
+      <div class="callback" id="教师感想">
         <div class="title">教师感想</div>
         <div class="swiper-container">
           <div class="swiper-wrapper">
@@ -61,17 +77,26 @@ export default {
   },
   data() {
     return {
+      on_going:[
+        // {
+        //   img: require('../../public/ongoing/ongoing2403.png'),
+        //   title: '跨学科课堂教学设计招募',
+        //   type: '招募',
+        //   time: '2024-03-24',
+        //   url: 'o202403',
+        // }
+      ],
       trains_2023: [
         {
-          img: require('../../public/trains/trains_2023_1.png'),
-          title: 'AIC儿童色彩教育师资国际培训砂子塘站',
+          img: require('../../public/trains/trains_2023_1.webp'),
+          title: 'AIC儿童色彩教育师资培训第一期',
           type: '线下',
           time: '2023-04-01',
           url: 't202301',
         },
         {
-          img: require('../../public/trains/trains_2023_2.png'),
-          title: '携手国际色彩专家 共研儿童色彩教育新发展',
+          img: require('../../public/trains/trains_2023_2.webp'),
+          title: 'AIC儿童色彩教育师资培训第二期',
           type: '线下',
           time: '2023-05-13',
           url: 't202302',
@@ -79,22 +104,22 @@ export default {
       ],
       trains_2022: [
         {
-          img: require('../../public/trains/trains_2022_1.png'),
-          title: '小学美术教师色彩素养提升培训启动',
+          img: require('../../public/trains/trains_2022_1.webp'),
+          title: '小学美术教师色彩素养培训第一期',
           type: '线下',
           time: '2022-08-18',
           url: 't202201',
         },
         {
-          img: require('../../public/trains/trains_2022_2.png'),
-          title: '砂子塘小学美术教师现场实训',
+          img: require('../../public/trains/trains_2022_2.webp'),
+          title: '小学美术教师色彩素养培训第二期',
           type: '线下',
           time: '2022-09-17',
           url: 't202202',
         },
         {
-          img: require('../../public/trains/trains_2022_3.png'),
-          title: '项目式儿童色彩素养美术教师培训',
+          img: require('../../public/trains/trains_2022_3.webp'),
+          title: '小学美术教师色彩素养培训第三期',
           type: '线下',
           time: '2022-09-24',
           url: 't202203',
@@ -104,7 +129,12 @@ export default {
     }
   },
   mounted() {
-    window.scrollTo(0,0);
+    if (this.$route.query?.head) {
+      const section = document.getElementById(this.$route.query?.head);
+      section.scrollIntoView({ behavior: 'smooth' });
+    } else {
+      window.scrollTo(0,0);
+    }
     this.swiper = new Swiper('.swiper-container', {
       slidesPerView: 1.8,
       spaceBetween: 0,
@@ -115,6 +145,23 @@ export default {
         clickable: true,
       },
     });
+  },
+  computed:{
+    head() {
+      return this.$route.query?.head;
+    }
+  },
+  watch: {
+    head: {
+      handler(head) {
+        if (head) {
+          const section = document.getElementById(head);
+          section.scrollIntoView({ behavior: 'smooth' });
+        } else {
+          window.scrollTo(0,0);
+        }
+      },
+    }
   },
   methods: {
     openCourse(url) {
@@ -132,7 +179,7 @@ img {
 .banner {
   width: 100%;
   height: 30rem;
-  background: url('../../public/bgImg/trains_banner.png') white top / cover no-repeat;
+  background: url('../../public/bgImg/trains_banner.webp') white top / cover no-repeat;
   display: flex;
   align-items: center;
   .bgImg {
@@ -250,7 +297,7 @@ img {
     transform: scale(0.8);
     transition: 300ms;
     box-shadow: 0px 1.7px 1.4px 0px rgba(31, 31, 31, 0.02), 0px 4.5px 3.5px 0px rgba(31, 31, 31, 0.03), 0px 8px 7px 0px rgba(31, 31, 31, 0.04);
-    background: url('../../public/bgImg/swipe3-1.png')  white 100% 100% / cover no-repeat;
+    background: url('../../public/bgImg/swipe3-1.webp')  white 100% 100% / cover no-repeat;
     padding: 0 3rem;
     text-indent: 10%;
     text-align: justify;

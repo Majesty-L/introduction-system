@@ -7,15 +7,15 @@
           <a-col :span="12">
             <div class="bgImg">
               <div class="banner_title">关于我们</div>
-              <div class="banner_tips">在中国流行色协会儿童色彩素养科普基地建立，AIC国际色彩联盟色彩教育小组，湖南省美术家协会美术教育委员会的关怀与支持下，成立的非营利儿童美育研究团队，我们的愿景是传承中国传统色彩、提高国民色彩素养、促进跨学科色彩交流。</div>
+              <div class="banner_tips">我们是国内首个非营利儿童色彩美育研究团队，在中国流行色协会，国际色彩协会（AIC）色彩教育小组，湖南省美术家协会美术教育委员会的关怀与支持下成立，我们的愿景是传承中国传统色彩、提高国民色彩素养、促进跨学科色彩交流。</div>
               <div class="operate">
-                <a-button shape="round">加入我们</a-button>
+                <a-button shape="round" size="large" @click="onScrollEnd()">加入我们</a-button>
               </div>
             </div>
           </a-col>
         </a-row>
       </div>
-      <div class="intro">
+      <div class="intro" id="团队故事">
         <div class="text"> 
           <div class="title">
             <p class="pre">Our Story</p>
@@ -26,9 +26,9 @@
             <p>逻辑力是指对于某件事物进行观察，分析，判断之后，进行推理、论证的一种综合能力。色彩是科学的存在，孩子们在实验观察中，验证色彩的相关科学知识，提升逻辑力。创造力是指产生新思想，发现和创造新事物的能力。让孩子们在平面、立体、通感等色彩设计中，进行色彩创造与表达，提升创造力。融合力是指如何与他人协作，为社会服务，与世界融合在一起的能力。在色彩教育中，孩子们会通过一个又一个的团队实际项目为社会做出自己的贡献，增强自我价值感与存在感，提升融合力。</p>
           </div>
         </div>
-        <div class="text_img"><img src="/bgImg/about_text.png"/></div>
+        <div class="text_img"><img src="/bgImg/about_text.webp"/></div>
       </div>
-      <div class="work">
+      <div class="work" id="我们的目标">
         <div class="work_title">
           <div class="title_text">
             <p class="pre">Our Mission</p>
@@ -41,10 +41,10 @@
               <h3 style="color:var(--YELLOW-600, #F8B405);">儿童色感启蒙</h3>
               <p>开启儿童色觉感知系统训练，将潜藏在我们身上人人皆有的色彩美感，通过有趣生动的方式，得到提升。</p>
             </div>
-            <div class="list_img"><img class="br" :src="`/bgImg/about_work1.png`"/></div>
+            <div class="list_img"><img class="br" :src="`/bgImg/about_work1.webp`"/></div>
           </div>
           <div class="list_container ml">
-            <div class="list_img"><img class="bl" :src="`/bgImg/about_work2.png`"/></div>
+            <div class="list_img"><img class="bl" :src="`/bgImg/about_work2.webp`"/></div>
             <div class="goal">
               <h3 style="color:var(--RED-BASE, #F46803);">儿童色彩心理研究</h3>
               <p>有效促进儿童良好心理品质的养成，系统化提升孩子们的色彩艺术素养和美学素养。</p>
@@ -55,11 +55,11 @@
               <h3 style="color:var(--PURPLE-600, #8989FE);">儿童色彩应用实践</h3>
               <p>以动手实践为导向，提倡儿童运用色彩参与公益活动，用美育引导德育，提高动手能力、增强责任意识。</p>
             </div>
-            <div class="list_img"><img class="br" :src="`/bgImg/about_work3.png`"/></div>
+            <div class="list_img"><img class="br" :src="`/bgImg/about_work3.webp`"/></div>
           </div>
         </div>
       </div>
-      <div class="wish">
+      <div class="wish" id="我们的理念">
         <div class="wish_title">
           <div class="title_text">
             <p class="pre">Theories Behind</p>
@@ -81,13 +81,13 @@
           </div>
         </div>
       </div>
-      <div class="team">
+      <div class="team" id="战略合作机构">
         <p class="team_header">
           战略合作机构
         </p>
         <div class="team_list">
-          <div v-for="item in 6" class="item" :key="item">
-            <img class="list_img" :src="`/images/team${item}.png`"/>
+          <div v-for="item in 8" class="item" :key="item">
+            <img class="list_img" :src="`/images/team${item}.webp`"/>
             <span>{{teamName[item-1]}}</span>
           </div>
         </div>
@@ -97,7 +97,7 @@
 </template>
 
 <script>
-const teamName = ['长沙市芙蓉区东茅街小学', '长沙市雨花区砂子塘小学', '长沙市雨花区枫树山悦东方小学', '长沙县育英会展中心小学', '大信华彩艺术博物馆', '春虫社创室'];
+const teamName = ['湖南省益加青社会组织服务中心', '中国流行色协会专业色彩教育委员会','长沙市芙蓉区东茅街小学', '长沙市雨花区砂子塘小学', '长沙市雨花区枫树山悦东方小学', '长沙县育英会展小学', '大信华彩艺术博物馆', '春虫社创室'];
 export default {
   name: 'aboutPage',
   components: {
@@ -108,9 +108,34 @@ export default {
     }
   },
   mounted() {
-    window.scrollTo(0,0);
+    if (this.$route.query?.head) {
+      const section = document.getElementById(this.$route.query?.head);
+      section.scrollIntoView({ behavior: 'smooth' });
+    } else {
+      window.scrollTo(0,0);
+    }
+  },
+  computed:{
+    head() {
+      return this.$route.query?.head;
+    }
+  },
+  watch: {
+    head: {
+      handler(head) {
+        if (head) {
+          const section = document.getElementById(head);
+          section.scrollIntoView({ behavior: 'smooth' });
+        } else {
+          window.scrollTo(0,0);
+        }
+      },
+    }
   },
   methods: {
+    onScrollEnd() {
+      window.scrollTo(0, document.body.scrollHeight);
+    },
   },
 }
 </script>
@@ -119,7 +144,7 @@ export default {
 .banner {
   width: 100%;
   height: 70rem;
-  background: url('../../public/bgImg/about_banner.png') var(--YELLOW-200, #FFECBB) top / cover no-repeat;
+  background: url('../../public/bgImg/about_banner.webp') var(--YELLOW-200, #FFECBB) top / cover no-repeat;
   display: flex;
   align-items: center;
   .bgImg {
@@ -159,7 +184,7 @@ export default {
 @media (max-width: 960px) {
 .banner {
   height: 95rem;
-  background: url('../../public/bgImg/about_banner.png') var(--YELLOW-200, #FFECBB) top / 100% 100% no-repeat;
+  background: url('../../public/bgImg/about_banner.webp') var(--YELLOW-200, #FFECBB) top / 100% 100% no-repeat;
   .bgImg {
     width: 80vw;
     .banner_title {
@@ -466,20 +491,20 @@ export default {
       box-shadow: 0px 1.7px 1.4px 0px rgba(31, 31, 31, 0.02), 0px 4.5px 3.5px 0px rgba(31, 31, 31, 0.03), 0px 8px 7px 0px rgba(31, 31, 31, 0.04), 0px 18px 15px 0px rgba(31, 31, 31, 0.05), 0px 25px 50px 0px rgba(31, 31, 31, 0.07);
       &:nth-child(1) {
         .subtitle1 {
-          background: url('../../public/bgImg/about_wish1.png') white top / cover no-repeat;
+          background: url('../../public/bgImg/about_wish1.webp') white top / cover no-repeat;
           height: 13rem;
         }
       }
       &:nth-child(2) {
         .subtitle2 {
-          background: url('../../public/bgImg/about_wish2.png') white top / cover no-repeat;
+          background: url('../../public/bgImg/about_wish2.webp') white top / cover no-repeat;
           height: 13rem;
         }
       }
       &:nth-child(3) {
         display: flex;
         .subtitle3 {
-          background: url('../../public/bgImg/about_wish3.png') white top / cover no-repeat;
+          background: url('../../public/bgImg/about_wish3.webp') white top / cover no-repeat;
           flex: 0 0 50%;
         }
       }
@@ -539,20 +564,20 @@ export default {
       box-shadow: 0px 1.7px 1.4px 0px rgba(31, 31, 31, 0.02), 0px 4.5px 3.5px 0px rgba(31, 31, 31, 0.03), 0px 8px 7px 0px rgba(31, 31, 31, 0.04), 0px 18px 15px 0px rgba(31, 31, 31, 0.05), 0px 25px 50px 0px rgba(31, 31, 31, 0.07);
       &:nth-child(1) {
         .subtitle1 {
-          background: url('../../public/bgImg/about_wish1.png') white top / cover no-repeat;
+          background: url('../../public/bgImg/about_wish1.webp') white top / cover no-repeat;
           height: 20rem;
         }
       }
       &:nth-child(2) {
         .subtitle2 {
-          background: url('../../public/bgImg/about_wish2.png') white top / cover no-repeat;
+          background: url('../../public/bgImg/about_wish2.webp') white top / cover no-repeat;
           height: 20rem;
         }
       }
       &:nth-child(3) {
         display: block;
         .subtitle3 {
-          background: url('../../public/bgImg/about_wish3.png') white top / cover no-repeat;
+          background: url('../../public/bgImg/about_wish3.webp') white top / cover no-repeat;
           height: 40rem;
         }
       }
@@ -622,7 +647,7 @@ export default {
     .item {
       flex: 1 0 40%;
       .list_img {
-        width: 12rem;
+        width: 12rem; 
         margin-right: 2rem;
       }
       span {

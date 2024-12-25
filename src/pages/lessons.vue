@@ -1,6 +1,6 @@
 <template>
   <a-layout>
-    <div class="lessons-container">
+    <div class="lessons-container" id="课程介绍">
       <div class="banner">
         <a-row>
           <a-col :span="2"></a-col>
@@ -13,8 +13,8 @@
         </a-row>
       </div>
       <div class="lesson_list">
-        <div class="pre">
-          <div class="title">
+        <div class="pre" id="进行中/即将举行">
+          <div class="title" v-if="pre_lessons.length>0">
             进行中/即将举行
           </div>
           <div class="lessons">
@@ -25,7 +25,7 @@
             </div>
           </div>
         </div>
-        <div class="history">
+        <div class="history" id="历史课程回顾">
           <div class="title">
             历史课程回顾
           </div>
@@ -46,8 +46,9 @@
             </div>
           </div>
         </div>
+
       </div>
-      <div class="callback">
+      <div class="callback" id="儿童感想">
         <div class="title">儿童感想</div>
         <div class="swiper-container">
           <div class="swiper-wrapper">
@@ -73,25 +74,41 @@ export default {
   },
   data() {
     return {
+      on_going:[
+        // {
+        //   img: require('../../public/ongoing/ongoing2403.png'),
+        //   title: '跨学科课堂教学设计招募',
+        //   type: '招募',
+        //   time: '2024-03-24',
+        //   url: 'o202403',
+        // }
+      ],
       pre_lessons: [
-        {
-          img: require('../../public/lessons/pre_lesson_1.png'),
-          title: '腾讯支教 启动推送',
-          type: '线下',
-          time: '2023-10-08',
-          url: 'l202401',
-        }
+        // {
+        //   img: require('../../public/ongoing/ongoing2403.png'),
+        //   title: '跨学科课堂教学设计招募',
+        //   type: '招募',
+        //   time: '2024-03-24',
+        //   url: 'o202403',
+        // }
       ],
       lessons_2023: [
         {
-          img: require('../../public/lessons/lessons_2023_1.png'),
+          img: require('../../public/lessons/pre_lesson_1.webp'),
+          title: '腾讯SSV数字支教计划启动',
+          type: '线下',
+          time: '2023-10-08',
+          url: 'l202401',
+        },
+        {
+          img: require('../../public/lessons/lessons_2023_1.webp'),
           title: '虎虎生威存钱罐',
           type: '线下',
           time: '2023-05',
           url: 'l202301',
         },
         {
-          img: require('../../public/lessons/lessons_2023_2.png'),
+          img: require('../../public/lessons/lessons_2023_2.webp'),
           title: '古建筑中的色彩',
           type: '线下',
           time: '2023-10-31',
@@ -100,57 +117,57 @@ export default {
       ],
       lessons_2022: [
         {
-          img: require('../../public/lessons/lessons_2022_1.png'),
-          title: '《色光协奏曲》',
+          img: require('../../public/lessons/lessons_2022_1.webp'),
+          title: '色光协奏曲',
           type: '线下',
           time: '2022-03',
           url: 'l202201',
         },
         {
-          img: require('../../public/lessons/lessons_2022_2.png'),
+          img: require('../../public/lessons/lessons_2022_2.webp'),
           title: '为校园赋彩',
           type: '线下',
           time: '2022-06-24',
           url: 'l202202',
         },
         {
-          img: require('../../public/lessons/lessons_2022_3.png'),
+          img: require('../../public/lessons/lessons_2022_3.webp'),
           title: '色彩与味觉',
           type: '线下',
           time: '2022-10-11',
           url: 'l202203',
         },
         {
-          img: require('../../public/lessons/lessons_2022_4.png'),
+          img: require('../../public/lessons/lessons_2022_4.webp'),
           title: '苗绣——你绣山川我绣你',
           type: '线下',
           time: '2022-04-14',
           url: 'l202204',
         },
         {
-          img: require('../../public/lessons/lessons_2022_5.png'),
+          img: require('../../public/lessons/lessons_2022_5.webp'),
           title: '皇袍一定是黄色的吗？',
           type: '线上',
           time: '2022-04-01',
           url: 'l202205',
         },
         {
-          img: require('../../public/lessons/lessons_2022_6.png'),
+          img: require('../../public/lessons/lessons_2022_6.webp'),
           title: '解读《山海经》中神兽的色彩',
           type: '线上',
           time: '2022-05-15',
           url: 'l202206',
         },
         {
-          img: require('../../public/lessons/lessons_2022_7.png'),
+          img: require('../../public/lessons/lessons_2022_7.webp'),
           title: '走进唐三彩的彩色世界',
           type: '线上',
           time: '2022-10-24',
           url: 'l202207',
         },
         {
-          img: require('../../public/lessons/lessons_2022_8.png'),
-          title: '木兰如何“贴花黄”',
+          img: require('../../public/lessons/lessons_2022_8.webp'),
+          title: '木兰如何“贴花黄”?',
           type: '线上',
           time: '2022-11-08',
           url: 'l202208',
@@ -160,7 +177,12 @@ export default {
     }
   },
   mounted() {
-    window.scrollTo(0,0);
+    if (this.$route.query?.head) {
+      const section = document.getElementById(this.$route.query?.head);
+      section.scrollIntoView({ behavior: 'smooth' });
+    } else {
+      window.scrollTo(0,0);
+    }
     this.swiper = new Swiper('.swiper-container', {
       slidesPerView: window.innerWidth<=960 ? 1.25 : 2.25,
       spaceBetween: 0,
@@ -171,6 +193,23 @@ export default {
         clickable: true,
       },
     });
+  },
+  computed:{
+    head() {
+      return this.$route.query?.head;
+    }
+  },
+  watch: {
+    head: {
+      handler(head) {
+        if (head) {
+          const section = document.getElementById(head);
+          section.scrollIntoView({ behavior: 'smooth' });
+        } else {
+          window.scrollTo(0,0);
+        }
+      },
+    }
   },
   methods: {
     openCourse(url, disabled) {
@@ -190,7 +229,7 @@ img {
 .banner {
   width: 100%;
   height: 30rem;
-  background: url('../../public/bgImg/lessons_banner.png') white top / cover no-repeat;
+  background: url('../../public/bgImg/lessons_banner.webp') white top / cover no-repeat;
   display: flex;
   align-items: center;
   .bgImg {
@@ -306,7 +345,7 @@ img {
     transform: scale(0.8);
     transition: 300ms;
     box-shadow: 0px 1.7px 1.4px 0px rgba(31, 31, 31, 0.02), 0px 4.5px 3.5px 0px rgba(31, 31, 31, 0.03), 0px 8px 7px 0px rgba(31, 31, 31, 0.04);
-    background: url('../../public/bgImg/swipe1-1.png')  white 100% 100% / cover no-repeat;
+    background: url('../../public/bgImg/swipe1-1.webp')  white 100% 100% / cover no-repeat;
     padding: 0 3rem;
     text-indent: 10%;
     text-align: justify;

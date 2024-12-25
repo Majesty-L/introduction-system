@@ -62,7 +62,7 @@ export default {
 .banner {
   width: 100%;
   height: 20rem;
-  background: url('../../../public/bgImg/artical_banner.png') white top / cover no-repeat;
+  background: url('../../../public/bgImg/artical_banner.webp') white top / cover no-repeat;
   display: flex;
   align-items: center;
 

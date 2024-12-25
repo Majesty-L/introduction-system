@@ -79,7 +79,7 @@
       <div class="link">
         <div v-for="item in link_group" class="column" :key="item.title">
           <div class="title" @click="onClickMenuItem(item.url)">{{ item.title }}</div>
-          <div v-for="link in item.link" class="list" :key="link.name">{{ link.name }}</div>
+          <div v-for="link in item.link" class="list" :key="link.name" @click="onClickScroll(item.url, link.name)">{{ link.name }}</div>
         </div>
       </div>
       <div class="contact_container">
@@ -94,11 +94,11 @@
           </div>
           <div class="search">
             <div class="qr1">
-              <img src="/images/qrcode.png" alt="">
+              <img src="/images/qrcode1.webp" alt="">
               <div>公众号</div>
             </div>
             <div class="qr2">
-              <img src="/images/qrcode.png" alt="">
+              <img src="/images/qrcode2.webp" alt="">
               <div>中国慕课网</div>
             </div>
           </div>
@@ -118,7 +118,7 @@
         </div>
       </div>
       <div class="copyright">
-        Copyright © 2024 开禾
+        <a ref="https://beian.miit.gov.cn" style="color: white; margin-right: 3%;">湘ICP备2024094521号</a> <bar>Copyright © 2024 KH </bar> <a ref="https://beian.miit.gov.cn" style="color: white; margin-left: 3%;">湘ICP备2024094521号-2</a> 
       </div>
     </a-layout-footer>
   </a-layout>
@@ -152,9 +152,9 @@ export default {
           title: '关于我们',
           url: 'about',
           link: [
-            { name: '组织故事' },
-            { name: '愿景、理念及目标' },
-            { name: '团队架构' },
+            { name: '团队故事' },
+            { name: '我们的目标' },
+            { name: '我们的理念' },
             { name: '战略合作机构' },
           ]
         },
@@ -173,7 +173,7 @@ export default {
           url: 'plays',
           link: [
             { name: '课程介绍' },
-            { name: '进行中/即将举行' },
+            // { name: '进行中/即将举行' },
             { name: '历史课程回顾' },
             { name: '儿童感想' },
           ]
@@ -183,7 +183,7 @@ export default {
           url: 'trains',
           link: [
             { name: '课程介绍' },
-            { name: '进行中/即将举行' },
+            // { name: '进行中/即将举行' },
             { name: '历史课程回顾' },
             { name: '教师感想' },
           ]
@@ -220,6 +220,9 @@ export default {
     onClickMenuItem(key) {
       this.$router.replace({ name: key }).catch(()=>{});
     },
+    onClickScroll(key, head) {
+      this.$router.push({ name: key, query: { head } }).catch(()=>{});
+    },
     handleResize() {
       this.windowWidth = window.innerWidth;
     }
@@ -228,8 +231,14 @@ export default {
 </script>
 
 <style lang="less" scoped>
+.content-container {
+  margin-top: 60px;
+}
 // 折叠头部导航
 .header-menu {
+  position: fixed;
+  z-index: 100;
+  width: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -237,6 +246,9 @@ export default {
   height: 60px;
   .ant-menu-horizontal > .ant-menu-item {
     padding: 0 8px;
+  }
+  .ant-menu-horizontal > .ant-menu-item-selected > a, .ant-menu-horizontal > .ant-menu-item > a:hover {
+    color: #FC8600;
   }
   .logo-wrap {
     // float: left;
@@ -267,6 +279,9 @@ export default {
 }
 // 展开的头部导航
 @media (min-width: 961px) {
+.content-container {
+  margin-top: 6rem;
+}
   .header-menu {
     padding: 0 11.25rem;
     height: 6rem;
@@ -291,7 +306,7 @@ export default {
   padding: 0;
   .link {
     height: 30rem;
-    background: url('../public/images/footer_wave.png') var(--BRAND-100, #FFEFD8) top / cover;
+    background: url('../public/images/footer_wave.webp') var(--BRAND-100, #FFEFD8) top / cover;
     padding: 8rem 10rem;
     display: flex;
     gap: 5rem;
@@ -307,6 +322,7 @@ export default {
         margin-bottom: 2rem;
       }
       .list {
+        cursor: pointer;
         color: var(--grey-600, #2C2B2B);
         font-family: "Alibaba PuHuiTi 2.0";
         font-size: 1.33331rem;
@@ -353,7 +369,7 @@ export default {
         div {
           text-align: center;
           margin-top: 0.75rem;
-          font-size: 1rem;
+          font-size: 1.5rem;
         }
         .qr1, .qr2 {
           margin-top: 0;
@@ -362,7 +378,7 @@ export default {
           margin-right: 2rem;
         }
         img {
-          width: 6rem;
+          width: 9rem;
         }
       }
     }
@@ -370,7 +386,7 @@ export default {
       text-align: justify;
       width: 100%;
       max-width: 719px;
-      margin-top: 3rem;
+      // margin-top: 3rem;
       color: var(--grey-600, #2C2B2B);
       font-family: "Alibaba PuHuiTi 2.0";
       font-size: 1.33331rem;
@@ -447,7 +463,7 @@ export default {
     padding: 12rem 8rem;
     flex-wrap: wrap;
     gap: 6rem;
-    background: url('../public/images/footer_wave.png') var(--BRAND-100, #FFEFD8) top / 100% 100% no-repeat;
+    background: url('../public/images/footer_wave.webp') var(--BRAND-100, #FFEFD8) top / 100% 100% no-repeat;
     .column {
       flex: 1 0 25%;
       .title {

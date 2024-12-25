@@ -5,7 +5,7 @@
         <a-col :span="4"></a-col>
         <a-col :span="12">
           <div class="bgImg">
-            <div class="banner_title">儿童色彩素养教育实践基地挂牌仪式暨东茅街小学六一庆祝活动<span class="banner_search"><img
+            <div class="banner_title">儿童色彩教育实践基地挂牌仪式<span class="banner_search"><img
                   src="/icons/search.svg" />查看原文</span>
             </div>
             <div class="banner_tips">2022/05/31</div>
@@ -90,7 +90,7 @@ export default {
 .banner {
   width: 100%;
   height: 20rem;
-  background: url('../../../public/bgImg/artical_banner.png') white top / cover no-repeat;
+  background: url('../../../public/bgImg/artical_banner.webp') white top / cover no-repeat;
   display: flex;
   align-items: center;
 

@@ -1,8 +1,1 @@
-<svg width="11" height="10" viewBox="0 0 11 10" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g id="vuesax/linear/sms">
-<g id="sms">
-<path id="Vector" d="M7.60162 8.57125H3.62014C2.42569 8.57125 1.62939 7.97403 1.62939 6.58051V3.79348C1.62939 2.39996 2.42569 1.80273 3.62014 1.80273H7.60162C8.79606 1.80273 9.59236 2.39996 9.59236 3.79348V6.58051C9.59236 7.97403 8.79606 8.57125 7.60162 8.57125Z" stroke="#6A4DF9" stroke-width="0.597222" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
-<path id="Vector_2" d="M7.6016 3.99219L6.35539 4.98756C5.9453 5.31404 5.27243 5.31404 4.86234 4.98756L3.62012 3.99219" stroke="#6A4DF9" stroke-width="0.597222" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
-</g>
-</g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="11" height="10" fill="none"><g stroke="#6A4DF9" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width=".597"><path d="M7.602 8.571H3.62c-1.194 0-1.99-.597-1.99-1.99V3.793c0-1.393.796-1.99 1.99-1.99h3.982c1.194 0 1.99.597 1.99 1.99v2.788c0 1.393-.796 1.99-1.99 1.99Z"/><path d="m7.602 3.992-1.247.996c-.41.326-1.083.326-1.493 0L3.62 3.992"/></g></svg>

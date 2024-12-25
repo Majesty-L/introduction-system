@@ -4,13 +4,13 @@
       <div class="banner">
         <div class="bgImg">
           <div class="banner_title">色彩<br/>推动世界</div>
-          <div class="banner_btn"><a-button shape="round">了解更多</a-button><a-button shape="round" ghost>加入我们</a-button></div>
+          <div class="banner_btn"><a-button shape="round" size="large" @click="onClickMenuItem('about')">了解更多</a-button><a-button shape="round" size="large" ghost @click="onScrollEnd()">加入我们</a-button></div>
         </div>
       </div>
       <div class="movie" id="video">
-        <video src="/server-movie/movie.mov" controls width="100%" poster="/images/video.png"></video>
+        <video id="videoRef" controls width="100%" poster="/images/video.webp"></video>
       </div>
-      <div class="intro">
+      <div class="intro" id="儿童色彩美育">
         <div class="title">
           <div class="en">Color aesthetic education for children</div>
           <div class="cn">儿童色彩美育</div>
@@ -31,7 +31,7 @@
           </div>
         </div>
       </div>
-      <div class="action">
+      <div class="action" id="我们的行动">
         <div class="title">
           <div class="en">What Do We Do</div>
           <div class="cn">我们的行动</div>
@@ -39,7 +39,7 @@
         <a-row class="lesson">
           <a-col class="img" :xs="10" :sm="12" :lg="10" :xl="9" :xxl="8">
             <div>
-              <img src="/bgImg/homepage_action1.png" alt=""/>
+              <img src="/bgImg/homepage_action1.webp" alt=""/>
             </div>
           </a-col>
           <a-col :xs="14" :sm="12" :lg="14" :xl="15" :xxl="16">
@@ -66,14 +66,14 @@
           </a-col>
           <a-col class="img" :xs="10" :sm="12" :lg="10" :xl="9" :xxl="8">
             <div>
-              <img src="/bgImg/homepage_action2.png" alt=""/>
+              <img src="/bgImg/homepage_action2.webp" alt=""/>
             </div>
           </a-col>
         </a-row>
         <a-row class="train">
           <a-col class="img" :xs="10" :sm="12" :lg="10" :xl="9" :xxl="8">
             <div>
-              <img src="/bgImg/homepage_action3.png" alt=""/>
+              <img src="/bgImg/homepage_action3.webp" alt=""/>
             </div>
           </a-col>
           <a-col :xs="14" :sm="12" :lg="14" :xl="15" :xxl="16">
@@ -88,26 +88,26 @@
           </a-col>
         </a-row>
       </div>
-      <div class="work">
+      <div class="work" id="工作动态">
         <div class="work_title">
           <div class="en">Work News</div>
           <div class="cn">工作动态</div>
         </div>
         <div class="work_list">
-          <div v-for="item in 4" :key="item">
+          <div v-for="(item, index) in caption_detail" :key="index"  @click="openExternalLink(item.url)">
             <a-row class="list_container">
               <a-col :lg="11">
-                <img class="list_img" :src="`/images/work${item}.png`"/>
+                <img class="list_img" :src="`/images/work${item.image_id}.webp`"/>
               </a-col>
               <a-col :lg="13">
                 <div class="caption">
-                  <div class="title"><img src="/icons/right.svg" alt="">{{ caption_detail[item-1].title }}</div>
-                  <div class="time">{{ caption_detail[item-1].time }}</div>
-                  <div class="text">{{ caption_detail[item-1].text }}</div>
+                  <div class="title"><img src="/icons/right.svg" alt="" >{{ item.title }}</div>
+                  <div class="time">{{ item.time }}</div>
+                  <div class="text">{{ item.text }}</div>
                 </div>
               </a-col>
             </a-row>
-            <divider v-if="item<4"></divider>
+            <divider v-if="item<caption_detail.length"></divider>
           </div>
         </div>
       </div>
@@ -117,6 +117,7 @@
 
 <script>
 import divider from '@/components/divider.vue';
+import Hls from 'hls.js'; 
 export default {
   name: 'homePage',
   components: {
@@ -126,21 +127,70 @@ export default {
     return {
       caption_detail: [
         {
+          image_id:10,
+          title: '《儿童美育发展与实践》讲座',
+          time: '2024-12-02',
+          text: '美育践行 |《儿童美育发展与实践》讲座助力湖南图书馆第八届儿童阅读推广人培训',
+          url:"https://mp.weixin.qq.com/s/R8c11kOX2Pqe22jA6QWTrg"
+        },
+        {
+          image_id:9,
+          title: '美 | 一步步发酵，一点点营造',
+          time: '2024-11-04',
+          text: '为了促进师生情感表达与自我认知，共同营造一个更加和谐、多彩的学习环境，我校与湖南大学色彩科普基地特别推出色彩健康教育项目，本项目包含教师色彩通识培训、师生色彩性格及喜好测试、校园色彩规划三个部分。',
+          url:"https://mp.weixin.qq.com/s/NVUJsTYWIb3x3Uj99sLCcQ"
+        },
+        //  {
+        //   image_id:9,
+        //   title: '跨学科教学设计招募开始啦',
+        //   time: '2024-03-24',
+        //   text: '为了探索小学语文学习与色彩教育的跨学科合作，诚邀对此有浓厚兴趣和研究热情的小学语文老师成为项目伙伴参与我们的融合实践研究项目',
+        //   url:"http://www.colorcharacter.online:884/#/ongoing/t202301"
+        // },
+        {
+          image_id:8,
+          title: '用色彩架一座通往孩子心灵的桥梁',
+          time: '2024-03-21',
+          text: '枫树山悦东方小学开展国际色彩日主题活动，孩子们用色彩创造出了他们心目中色彩斑斓、温馨甜蜜的梦想之家，用色彩与心灵对话，用色彩搭就了一座通往孩子们心灵世界的桥梁。',
+          url:"https://mp.weixin.qq.com/s/YwyNrsO2-tMQWStTGefWqw"
+        },{
+          image_id:7,
+          title: '庆祝国际色彩日，共绘斑斓世界',
+          time: '2024-03-21',
+          text: '你知道吗?今天(3.21)是国际色彩日。',
+          url:"https://mp.weixin.qq.com/s/QIgA0VV_aTQWcGFP4TbA9w"
+        },{
+          image_id:6,
+          title: '国际色彩日丨色彩因你而不凡',
+          time: '2024-03-21',
+          text: '国际色彩日,让我们,一起喝彩！一起精彩！',
+          url:"https://mp.weixin.qq.com/s/JzzjdqR-DYI610HPnkRSTw"
+        },
+        {image_id:5,
+          title: '拾光荟 | 来，共创一所高美感学校',
+          time: '2024-03-18',
+          text: '在第11个国际色彩日到来之际，团队与育英会展小学正式签约，致力于利用色彩与设计思路，打造具有高质感的校园美学实景，激发学生色彩敏感度与行为调节能力，促进良好心理品质与文明素养的形成，让校园成为美的代言人。',
+          url:"https://mp.weixin.qq.com/s/JqiuAHazRNsWZr0DWI8Weg"
+        },{
+          image_id:1,
           title: '2023年第二届“中国传统色彩研究青年论坛”发言',
           time: '2023-12-09',
           text: '第二届“中国传统色彩研究青年论坛（2023）”于2023年12月9日召开，本次论坛的主题为“中国传统色彩观念与应用”。团队负责人黄老师在线上进行了名为《中国传统色儿童美育研究与实践》的主题演讲。',
         },
         {
+          image_id:2,
           title: '2023年国际色彩协会(AIC)大会',
           time: '2023-11-28',
           text: '2023年，AIC大会由泰国色彩协会 （CST）主办，主题为 “COLOR SPEAKS ALL LANGUAGES ”。团队负责人黄老师在清莱The Riverie by Kathathan 酒店Doi Tong会场发表了名为《中国儿童色彩教育教材设计与教育策略》的演讲。',
         },
         {
+          image_id:3,
           title: '馆校合作儿童色彩美育主题综合实践活动之《遇见非遗 古法草木植物染》',
           time: '2023-11-10',
           text: '2023年11月10日，长沙市雨花区枫树山悦东方小学联动团队、郑州华彩艺术博物馆、湖南女子学院美术与设计学院、浏阳“原乡染坊.非遗传习所”展开了一场别致的儿童色彩美育主题综合实践活动——《遇见非遗 古法草木植物染》。',
         },
         {
+          image_id:4,
           title: '馆校合作儿童色彩美育课程之《古建筑中的色彩》',
           time: '2023-10-31',
           text: '2023年10月31日，在团队的支持下，由大信华彩艺术博物馆与长沙市雨花区枫树山悦东方小学共同展开了一场围绕“传统色彩文化”主题的儿童色彩美育学习单元。',
@@ -149,9 +199,57 @@ export default {
     }
   },
   mounted() {
-    window.scrollTo(0,0);
+    if (this.$route.query?.head) {
+      const section = document.getElementById(this.$route.query?.head);
+      section.scrollIntoView({ behavior: 'smooth' });
+    } else {
+      window.scrollTo(0,0);
+    }
+    let video = document.getElementById('videoRef');
+    if(Hls.isSupported()) {
+      let hls = new Hls();
+      hls.loadSource('/server-movie/movie/ie.m3u8');
+      hls.attachMedia(video);
+      hls.on(Hls.Events.MANIFEST_PARSED,function() {
+        video.play();
+      });
+    }
+    else if (video.canPlayType('application/vnd.apple.mpegurl')) {
+      video.src = '/server-movie/movie/ie.m3u8';
+      video.addEventListener('loadedmetadata',function() {
+        video.play();
+      });
+    }
+  },
+  computed:{
+    head() {
+      return this.$route.query?.head;
+    }
+  },
+  watch: {
+    head: {
+      handler(head) {
+        if (head) {
+          const section = document.getElementById(head);
+          section.scrollIntoView({ behavior: 'smooth' });
+        } else {
+          window.scrollTo(0,0);
+        }
+      },
+    }
   },
   methods: {
+    onClickMenuItem(key) {
+      this.$router.replace({ name: key }).catch(()=>{});
+    },
+    onScrollEnd() {
+      window.scrollTo(0, document.body.scrollHeight);
+    },
+    openExternalLink(url){
+      if(url){
+        window.open(url, '_blank');
+      }
+    }
   },
 }
 </script>
@@ -160,7 +258,7 @@ export default {
 .banner {
   width: 100%;
   height: 70rem;
-  background: url('../../public/bgImg/homepage_banner.png') white top / cover no-repeat;
+  background: url('../../public/bgImg/homepage_banner.webp') white top / cover no-repeat;
   display: flex;
   align-items: center;
   .bgImg {
@@ -197,7 +295,7 @@ export default {
 // mobile banner换背景图
 @media (max-width: 430px) {
   .banner {
-    background: url('../../public/bgImg/homepage_banner_mobile.png') white top / cover no-repeat;
+    background: url('../../public/bgImg/homepage_banner_mobile.webp') white top / cover no-repeat;
     height: 506px;
     .bgImg {
       .banner_title {
@@ -233,7 +331,7 @@ export default {
     background: var(--PURPLE-800, #6A4DF9);
     .en {
       color: var(--YELLOW-400, #FFD976);
-      font-family: TsangerFeiBai;
+      font-family: yixinxiaojiling;
       font-size: 1rem;
       font-style: normal;
       font-weight: 400;
@@ -281,15 +379,15 @@ export default {
       }
     }
     .text1 {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.00) 0%, rgba(255, 255, 255, 0.80) 38.35%, #FFF 62.57%), url('../../public/bgImg/homepage_text1.png'), lightgray top / contain no-repeat;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.00) 0%, rgba(255, 255, 255, 0.80) 38.35%, #FFF 62.57%), url('../../public/bgImg/homepage_text1.webp'), lightgray top / contain no-repeat;
       background-position: center top;
     }
     .text2 {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.00) 0%, rgba(255, 255, 255, 0.80) 38.35%, #FFF 62.57%), url('../../public/bgImg/homepage_text2.png'), lightgray top / contain no-repeat;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.00) 0%, rgba(255, 255, 255, 0.80) 38.35%, #FFF 62.57%), url('../../public/bgImg/homepage_text2.webp'), lightgray top / contain no-repeat;
       background-position: center 20%;
     }
     .text3 {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.00) 0%, rgba(255, 255, 255, 0.80) 38.35%, #FFF 62.57%), url('../../public/bgImg/homepage_text3.png'), lightgray top / contain no-repeat;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.00) 0%, rgba(255, 255, 255, 0.80) 38.35%, #FFF 62.57%), url('../../public/bgImg/homepage_text3.webp'), lightgray top / contain no-repeat;
       background-position: center top;
     }
   }
@@ -369,6 +467,9 @@ export default {
         line-height: 100%; /* 100% */
       }
     }
+    .tips {
+      font-size: 3rem;
+    }
     .text_img {
       gap: 10rem;
       .img_container {
@@ -404,7 +505,7 @@ export default {
     background: var(--RED-BASE, #F46803);
     .en {
       color: var(--YELLOW-100, #FFF4D6);
-      font-family: TsangerFeiBai;
+      font-family: yixinxiaojiling;
       font-size: 1rem;
       font-style: normal;
       font-weight: 400;
@@ -440,7 +541,7 @@ export default {
       .action_header {
         display: flex;
         justify-content: flex-end;
-        align-items: end;
+        align-items: flex-end;
         margin-bottom: 2rem;
         color: var(--BRAND-BASE, #F90);
         text-align: right;
@@ -801,6 +902,28 @@ export default {
       border-radius: 15rem;
       padding: 4rem 0;
     }
+  .work_list {
+    .list_container {
+      .caption {
+        .title {
+          font-size: 3.6rem;
+          img {
+            width: 3.6rem;
+            margin-right: 1rem;
+          }
+        }
+        .time {
+          margin: 2rem 0 2rem 4.6rem;
+          font-size: 2.5rem;
+        }
+        .text {
+          margin-left: 4.6rem;
+          font-size: 2.5rem;
+          text-align: justify;
+        }
+      }
+    }
+  }
   }
 }
 
