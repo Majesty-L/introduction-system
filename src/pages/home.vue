@@ -208,14 +208,14 @@ export default {
     let video = document.getElementById('videoRef');
     if(Hls.isSupported()) {
       let hls = new Hls();
-      hls.loadSource('/server-movie/movie/ie.m3u8');
+      hls.loadSource('https://pics.coloredu.com.cn/Home/video/intro.m3u8');
       hls.attachMedia(video);
       hls.on(Hls.Events.MANIFEST_PARSED,function() {
         video.play();
       });
     }
     else if (video.canPlayType('application/vnd.apple.mpegurl')) {
-      video.src = '/server-movie/movie/ie.m3u8';
+      video.src = 'https://pics.coloredu.com.cn/Home/video/intro.m3u8';
       video.addEventListener('loadedmetadata',function() {
         video.play();
       });
