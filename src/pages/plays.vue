@@ -36,6 +36,14 @@
           <div class="title">
             历史活动回顾
           </div>
+          <div class="year">2025</div>
+          <div class="plays">
+            <div v-for="item,index in plays_2025" :key="index" class="play">
+              <img :src="item.img" alt="" @click="openCourse(item.url)">
+              <p class="first-line"><b>{{ item.title }}</b></p>
+              <p class="second-line">{{ item.type }} {{ item.time }}</p>
+            </div>
+          </div>
           <div class="year">2024</div>
           <div class="plays">
             <div v-for="item,index in plays_2024" :key="index" class="play">
@@ -99,6 +107,23 @@
           //   time: '2024-03-24',
           //   url: 'o202403',
           // }
+        ],
+        plays_2025: [
+          {
+            img: require('../../public/plays/plays_2025_3_21_1.webp'),
+            title: '国际色彩日：长沙市第一中学附属小学的“色”彩盛宴',
+            type: '线下',
+            time: '2025-03-21', 
+            url: 'p2025013211',
+          },
+          {
+            img: require('../../public/plays/plays_2025_3_21_2.webp'),
+            title: '小剪刀遇见彩虹日：长沙市雨花区枫树山悦东方小学色彩剪纸活动',
+            type: '线下',
+            time: '2025-03-21',
+            url: 'p2025013212',
+          },
+
         ],
         plays_2024:[
           {

@@ -126,6 +126,19 @@ export default {
   data() {
     return {
       caption_detail: [
+      {
+          image_id:12,
+          title: '小剪刀遇见彩虹日',
+          time: '2025-03-21',
+          text: '长沙市雨花区枫树山悦东方小学色彩剪纸活动',
+          url:"https://home.coloredu.com.cn/#/Course/p2025013212"
+        },{
+          image_id:11,
+          title: '“色”彩盛宴',
+          time: '2025-03-21',
+          text: '国际色彩日：长沙市第一中学附属小学的“色”彩盛宴',
+          url:"https://home.coloredu.com.cn/#/Course/p2025013211"
+        },
         {
           image_id:10,
           title: '《儿童美育发展与实践》讲座',
