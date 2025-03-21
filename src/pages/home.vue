@@ -96,7 +96,7 @@
         <div class="work_list">
           <div v-for="(item, index) in caption_detail" :key="index"  @click="openExternalLink(item.url)">
             <a-row class="list_container">
-              <a-col :lg="11">
+              <a-col :lg="10">
                 <img class="list_img" :src="`/images/work${item.image_id}.webp`"/>
               </a-col>
               <a-col :lg="13">
@@ -126,18 +126,19 @@ export default {
   data() {
     return {
       caption_detail: [
-      {
-          image_id:12,
-          title: '小剪刀遇见彩虹日',
-          time: '2025-03-21',
-          text: '长沙市雨花区枫树山悦东方小学色彩剪纸活动',
-          url:"https://home.coloredu.com.cn/#/Course/p2025013212"
-        },{
+      // {
+      //     image_id:12,
+      //     title: '小剪刀遇见彩虹日',
+      //     time: '2025-03-21',
+      //     text: '长沙市雨花区枫树山悦东方小学色彩剪纸活动',
+      //     url:"https://home.coloredu.com.cn/#/Course/p2025013212"
+      //   },
+        {
           image_id:11,
-          title: '“色”彩盛宴',
+          title: '国际色彩日：色彩育美，与你同行',
           time: '2025-03-21',
-          text: '国际色彩日：长沙市第一中学附属小学的“色”彩盛宴',
-          url:"https://home.coloredu.com.cn/#/Course/p2025013211"
+          text: '色彩育美，与你同行',
+          url:"/#/Course/p202503214"
         },
         {
           image_id:10,

@@ -100,22 +100,27 @@ const router = new VueRouter({
         {
           name: 'p202503211',
           path: '/Course/p202503211',
-          component: () => import('@/pages/course/p202503211.vue'), // “艺梦同绘· 缤纷的种子”
+          component: () => import('@/pages/course/p202503211.vue'), 
         },
         {
           name: 'p202503212',
           path: '/Course/p202503212',
-          component: () => import('@/pages/course/p202503212.vue'), // “艺梦同绘· 缤纷的种子”
+          component: () => import('@/pages/course/p202503212.vue'), 
         },
         {
           name: 'p202503213',
           path: '/Course/p202503213',
-          component: () => import('@/pages/course/p202503213.vue'), // “艺梦同绘· 缤纷的种子”
+          component: () => import('@/pages/course/p202503213.vue'), 
+        },
+        {
+          name: 'p202503214',
+          path: '/Course/p202503214',
+          component: () => import('@/pages/course/p202503214.vue'), 
         },
         {
           name: 'p202407',
           path: '/Course/p202407',
-          component: () => import('@/pages/course/p202407.vue'), // “艺梦同绘· 缤纷的种子”
+          component: () => import('@/pages/course/p202407.vue'), 
         },
         {
           name: 'p2024071',
