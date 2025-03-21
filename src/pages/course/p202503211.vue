@@ -6,7 +6,7 @@
           <a-col :span="12">
             <div class="bgImg">
               <div class="banner_title">国际色彩日：长沙市第一中学附属小学的“色”彩盛宴<span class="banner_search"><img
-                    src="/icons/search.svg" /><a href="https://mp.weixin.qq.com/s/1MW8juuqYmGUopbyIajdVQ"></a>查看原文</span>
+                src="/icons/search.svg" />查看原文</span>
               </div>
               <div class="banner_tips">2025/03/21</div>
             </div>
@@ -32,19 +32,19 @@
   
   
         <div class="center-block-img">
-          <img class="" src="/course/p2025013211/1.png" />
+          <img class="" src="/course/p202503211/1.png" />
           <!-- <div class="img-tip">▲11月29日Doi Tong会场时间表</div> -->
         </div>
         <div class="center-block-img">
-          <img class="" src="/course/p2025013211/2.png" />
+          <img class="" src="/course/p202503211/2.png" />
           <!-- <div class="img-tip">▲11月29日Doi Tong会场时间表</div> -->
         </div>
         <div class="center-block-img">
-          <img class="" src="/course/p2025013211/3.png" />
+          <img class="" src="/course/p202503211/3.png" />
           <!-- <div class="img-tip">▲11月29日Doi Tong会场时间表</div> -->
         </div>
         <div class="center-block-img">
-          <img class="" src="/course/p2025013211/4.png" />
+          <img class="" src="/course/p202503211/4.png" />
           <!-- <div class="img-tip">▲11月29日Doi Tong会场时间表</div> -->
         </div>
   
@@ -60,11 +60,11 @@
         </div>
   
         <div class="center-block-img">
-          <img class="" src="/course/p2025013211/5.png" />
+          <img class="" src="/course/p202503211/5.png" />
           <!-- <div class="img-tip">▲11月29日Doi Tong会场时间表</div> -->
         </div>
         <div class="center-block-img">
-          <img class="" src="/course/p2025013211/6.png" />
+          <img class="" src="/course/p202503211/6.png" />
           <!-- <div class="img-tip">▲11月29日Doi Tong会场时间表</div> -->
         </div>
       </div>

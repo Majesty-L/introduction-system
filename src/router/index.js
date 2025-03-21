@@ -98,6 +98,21 @@ const router = new VueRouter({
           component: () => import('@/pages/course/l202208.vue'), // 木兰如何“贴花黄”?
         },
         {
+          name: 'p202503211',
+          path: '/Course/p202503211',
+          component: () => import('@/pages/course/p202503211.vue'), // “艺梦同绘· 缤纷的种子”
+        },
+        {
+          name: 'p202503212',
+          path: '/Course/p202503212',
+          component: () => import('@/pages/course/p202503212.vue'), // “艺梦同绘· 缤纷的种子”
+        },
+        {
+          name: 'p202503213',
+          path: '/Course/p202503213',
+          component: () => import('@/pages/course/p202503213.vue'), // “艺梦同绘· 缤纷的种子”
+        },
+        {
           name: 'p202407',
           path: '/Course/p202407',
           component: () => import('@/pages/course/p202407.vue'), // “艺梦同绘· 缤纷的种子”

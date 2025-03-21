@@ -6,7 +6,7 @@
           <a-col :span="12">
             <div class="bgImg">
               <div class="banner_title">小剪刀遇见彩虹日：长沙市雨花区枫树山悦东方小学色彩剪纸活动<span class="banner_search"><img
-                    src="/icons/search.svg" /><a href="https://mp.weixin.qq.com/s/1MW8juuqYmGUopbyIajdVQ"></a>查看原文</span>
+                    src="/icons/search.svg" />查看原文</span>
               </div>
               <div class="banner_tips">2025/03/21</div>
             </div>
@@ -21,11 +21,11 @@
         </div>
 
         <div class="center-block-img">
-          <img class="" src="/course/p2025013212/1.jpg" />
+          <img class="" src="/course/p202503212/1.jpg" />
           <!-- <div class="img-tip">▲11月29日Doi Tong会场时间表</div> -->
         </div>
         <div class="center-block-img">
-          <img class="" src="/course/p2025013212/2.jpg" />
+          <img class="" src="/course/p202503212/2.jpg" />
           <!-- <div class="img-tip">▲11月29日Doi Tong会场时间表</div> -->
         </div>
   
@@ -39,19 +39,19 @@
   
   
         <div class="center-block-img">
-          <img class="" src="/course/p2025013212/5.jpg" />
+          <img class="" src="/course/p202503212/5.jpg" />
           <!-- <div class="img-tip">▲11月29日Doi Tong会场时间表</div> -->
         </div>
         <div class="center-block-img">
-          <img class="" src="/course/p2025013212/6.jpg" />
+          <img class="" src="/course/p202503212/6.jpg" />
           <!-- <div class="img-tip">▲11月29日Doi Tong会场时间表</div> -->
         </div>
         <div class="center-block-img">
-          <img class="" src="/course/p2025013212/10.jpg" />
+          <img class="" src="/course/p202503212/10.jpg" />
           <!-- <div class="img-tip">▲11月29日Doi Tong会场时间表</div> -->
         </div>
         <div class="center-block-img">
-          <img class="" src="/course/p2025013212/12.jpg" />
+          <img class="" src="/course/p202503212/12.jpg" />
           <!-- <div class="img-tip">▲11月29日Doi Tong会场时间表</div> -->
         </div>
   
@@ -64,7 +64,7 @@
         </div>
   
         <div class="center-block-img">
-          <img class="" src="/course/p2025013212/15.jpg" />
+          <img class="" src="/course/p202503212/15.jpg" />
           <!-- <div class="img-tip">▲11月29日Doi Tong会场时间表</div> -->
         </div>
 
@@ -77,15 +77,15 @@
         </div>
 
         <div class="center-block-img">
-          <img class="" src="/course/p2025013212/16.jpg" />
+          <img class="" src="/course/p202503212/16.jpg" />
           <!-- <div class="img-tip">▲11月29日Doi Tong会场时间表</div> -->
         </div>
         <div class="center-block-img">
-          <img class="" src="/course/p2025013212/17.jpg" />
+          <img class="" src="/course/p202503212/17.jpg" />
           <!-- <div class="img-tip">▲11月29日Doi Tong会场时间表</div> -->
         </div>
         <div class="center-block-img">
-          <img class="" src="/course/p2025013212/18.jpg" />
+          <img class="" src="/course/p202503212/18.jpg" />
           <!-- <div class="img-tip">▲11月29日Doi Tong会场时间表</div> -->
         </div>
 
@@ -96,15 +96,15 @@
         </div>
 
         <div class="center-block-img">
-          <img class="" src="/course/p2025013212/19.jpg" />
+          <img class="" src="/course/p202503212/19.jpg" />
           <!-- <div class="img-tip">▲11月29日Doi Tong会场时间表</div> -->
         </div>
         <div class="center-block-img">
-          <img class="" src="/course/p2025013212/20.jpg" />
+          <img class="" src="/course/p202503212/20.jpg" />
           <!-- <div class="img-tip">▲11月29日Doi Tong会场时间表</div> -->
         </div>
         <div class="center-block-img">
-          <img class="" src="/course/p2025013212/21.jpg" />
+          <img class="" src="/course/p202503212/21.jpg" />
           <!-- <div class="img-tip">▲11月29日Doi Tong会场时间表</div> -->
         </div>
 
