@@ -116,6 +116,10 @@ const router = new VueRouter({
           name: 'p202503214',
           path: '/Course/p202503214',
           component: () => import('@/pages/course/p202503214.vue'), 
+        },{
+          name: 'p202503215',
+          path: '/Course/p202503215',
+          component: () => import('@/pages/course/p202503215.vue'), 
         },
         {
           name: 'p202407',
