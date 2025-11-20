@@ -110,6 +110,12 @@
         ],
         plays_2025: [
           {
+            img: require('../../public/plays/plays_2025_5_26_1.webp'),
+            title: '湖南图书馆举办“六一”特别活动',
+            type: '线下',
+            time: '2025-05-26', 
+            url: 'p20250526',
+          },{
             img: require('../../public/plays/plays_2025_3_21_1.webp'),
             title: '国际色彩日：长沙市第一中学附属小学的“色”彩盛宴',
             type: '线下',

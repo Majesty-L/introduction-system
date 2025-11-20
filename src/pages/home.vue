@@ -134,6 +134,12 @@ export default {
       //     url:"https://home.coloredu.com.cn/#/Course/p2025013212"
       //   },
         {
+          image_id:12,
+          title: '“绘彩纷橙”儿童美学成长计划',
+          time: '2025-04-22',
+          text: '湖南图书馆“绘彩纷橙”儿童美学成长计划启动',
+          url:"/#/Course/p20250422"
+        },{
           image_id:11,
           title: '国际色彩日：色彩育美，与你同行',
           time: '2025-03-21',
