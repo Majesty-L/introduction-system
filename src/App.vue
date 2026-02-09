@@ -75,7 +75,7 @@
     <a-layout-content class="content-container">
       <router-view></router-view>
     </a-layout-content>
-    <a-layout-footer class="footer">
+    <a-layout-footer v-if="$route.name !== 'admin'" class="footer">
       <div class="link">
         <div v-for="item in link_group" class="column" :key="item.title">
           <div class="title" @click="onClickMenuItem(item.url)">{{ item.title }}</div>
