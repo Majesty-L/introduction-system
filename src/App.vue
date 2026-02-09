@@ -118,7 +118,7 @@
         </div>
       </div>
       <div class="copyright">
-        <a ref="https://beian.miit.gov.cn" style="color: white; margin-right: 3%;">湘ICP备2024094521号</a> <bar>Copyright © 2024 KH </bar> <a ref="https://beian.miit.gov.cn" style="color: white; margin-left: 3%;">湘ICP备2024094521号-2</a> 
+        <a ref="https://beian.miit.gov.cn" style="color: white; margin-right: 3%;">湘ICP备2024094521号</a> Copyright © 2024 KH <a ref="https://beian.miit.gov.cn" style="color: white; margin-left: 3%;">湘ICP备2024094521号-2</a> 
       </div>
     </a-layout-footer>
   </a-layout>

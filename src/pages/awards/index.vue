@@ -26,6 +26,7 @@
             v-for="artwork in artworks"
             :key="artwork.id"
             class="artwork-card"
+            @click="showArtworkDetail(artwork)"
           >
             <div class="artwork-image">
               <template v-if="artwork.images && artwork.images.length > 1">
@@ -79,31 +80,6 @@
       :bodyStyle="{ padding: 0, maxHeight: '85vh', overflowY: 'auto' }"
     >
       <div class="artwork-detail" v-if="currentArtwork">
-        <!-- 图片轮播 -->
-        <div
-          class="detail-images"
-          v-if="currentArtwork.images && currentArtwork.images.length > 0"
-        >
-          <a-carousel 
-            autoplay
-            ref="carousel"
-          >
-            <div
-              v-for="(image, index) in currentArtwork.images"
-              :key="index"
-              class="carousel-item"
-            >
-              <div class="image-wrapper">
-                <img 
-                  :src="image" 
-                  :alt="currentArtwork.title"
-                  @load="handleImageLoad"
-                />
-              </div>
-            </div>
-          </a-carousel>
-        </div>
-
         <!-- 作品信息 -->
         <div class="detail-info">
           <h2>{{ currentArtwork.title }}</h2>
@@ -112,9 +88,13 @@
               <span class="label">创作者</span>
               <span class="value">{{ currentArtwork.author }}</span>
             </div>
+            <div class="info-item" v-if="currentArtwork.email">
+              <span class="label">邮箱</span>
+              <span class="value">{{ currentArtwork.email }}</span>
+            </div>
             <div class="info-item" v-if="currentArtwork.region">
               <span class="label">地区</span>
-              <span class="value">{{ currentArtwork.age }}岁</span>
+              <span class="value">{{ currentArtwork.region }}</span>
             </div>
             <div class="info-item">
               <span class="label">创作时间</span>
@@ -130,6 +110,28 @@
             <p class="value">{{ currentArtwork.description }}</p>
           </div>
         </div>
+        <!-- 图片展示 -->
+        <div
+          class="detail-images"
+          v-if="currentArtwork.images && currentArtwork.images.length > 0"
+        >
+          <div class="images-grid">
+            <div
+              v-for="(image, index) in currentArtwork.images"
+              :key="index"
+              class="image-item"
+            >
+              <div class="image-wrapper">
+                <img 
+                  :src="image" 
+                  :alt="currentArtwork.title"
+                  @load="handleImageLoad"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+
       </div>
     </a-modal>
   </a-layout>
@@ -150,11 +152,10 @@ export default {
       artworks: [],
       detailVisible: false,
       currentArtwork: null,
-      currentImageIndex: 0, // 当前显示的图片索引
       windowWidth: window.innerWidth,
       authModalVisible: false,
       showBackTop: false, // 是否显示回到顶部按钮
-      imageTimers: {}, // 存储每个作品的轮播定时器
+      imageTimers: {} // 存储每个作品的轮播定时器
     };
   },
   computed: {
@@ -229,18 +230,35 @@ export default {
     // 显示作品详情
     showArtworkDetail(artwork) {
       this.currentArtwork = artwork;
-      this.currentImageIndex = 0;
       this.detailVisible = true;
-      
-      // 监听轮播图切换事件
-      this.$nextTick(() => {
-        if (this.$refs.carousel) {
-          const carousel = this.$refs.carousel;
-          // 监听轮播图变化
-          carousel.$on('change', (current) => {
-            this.currentImageIndex = current;
-          });
-        }
+    },
+
+    // 处理图片点击事件
+    handleImageClick(imageUrl) {
+      // 创建图片预览弹窗
+      this.$info({
+        title: '图片预览',
+        width: '80%',
+        centered: true,
+        maskClosable: true,
+        content: h => h('div', {
+          style: {
+            textAlign: 'center',
+            padding: '20px'
+          }
+        }, [
+          h('img', {
+            attrs: {
+              src: imageUrl,
+              alt: '作品图片预览'
+            },
+            style: {
+              maxWidth: '100%',
+              maxHeight: '70vh',
+              objectFit: 'contain'
+            }
+          })
+        ])
       });
     },
 
@@ -569,92 +587,66 @@ export default {
     }
   }
 
-  .artwork-detail {
-    .detail-images {
-      position: relative;
-      // background: #000;
-      width: 100%;
-
-      /deep/ .ant-carousel {
-        .slick-dots {
-          bottom: 2rem;
-          
-          li {
-            button {
-              background: rgba(255, 255, 255, 0.5);
-              height: 0.4rem;
-              border-radius: 0.2rem;
-            }
-
-            &.slick-active button {
-              background: #fff;
-              width: 2.4rem;
-            }
-          }
-        }
-      }
-
-      .carousel-item {
+    .artwork-detail {
+      .detail-images {
+        position: relative;
         width: 100%;
-        min-height: 40rem;
-        max-height: 70vh;
-        display: flex;
-        align-items: center;
-        justify-content: center;
+        padding: 2rem;
 
-        .image-wrapper {
-          width: 100%;
-          height: 100%;
+        .images-grid {
           display: flex;
-          align-items: center;
-          justify-content: center;
-          padding: 2rem;
+          flex-direction: column;
+          gap: 2rem;
 
-          img {
-            max-width: 100%;
-            max-height: 70vh;
-            width: auto;
-            height: auto;
-            object-fit: contain;
-            display: block;
-          }
+          .image-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f5f5f5;
+            border-radius: 0.5rem;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            
+            .image-wrapper {
+              width: 100%;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              padding: 1rem;
 
-          // 横向图片
-          &.landscape img {
-            width: 100%;
-            height: auto;
-          }
+              img {
+                max-width: 100%;
+                max-height: 60vh;
+                width: auto;
+                height: auto;
+                object-fit: contain;
+                display: block;
+              }
 
-          // 纵向图片
-          &.portrait img {
-            width: auto;
-            height: 100%;
-            max-height: 70vh;
-          }
+              // 横向图片
+              &.landscape img {
+                width: 100%;
+                height: auto;
+              }
 
-          // 正方形图片
-          &.square img {
-            width: auto;
-            height: auto;
-            max-width: 100%;
-            max-height: 70vh;
+              // 纵向图片
+              &.portrait img {
+                width: auto;
+                height: 100%;
+                max-height: 60vh;
+              }
+
+              // 正方形图片
+              &.square img {
+                width: auto;
+                height: auto;
+                max-width: 100%;
+                max-height: 60vh;
+              }
+            }
           }
         }
       }
-
-      .image-counter {
-        position: absolute;
-        top: 2rem;
-        right: 2rem;
-        background: rgba(0, 0, 0, 0.6);
-        color: #fff;
-        padding: 0.5rem 1.5rem;
-        border-radius: 2rem;
-        font-size: 1.4rem;
-        font-weight: 500;
-        z-index: 10;
-      }
-    }
 
     .detail-info {
       padding: 3rem;

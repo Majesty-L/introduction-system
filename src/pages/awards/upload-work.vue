@@ -74,13 +74,6 @@ export default {
   components: {
     UploadWorkForm,
   },
-  beforeRouteEnter(to, from, next) {
-    if (!isLoggedIn()) {
-      next("/Awards"); // 未登录跳转到登录页
-    } else {
-      next();
-    }
-  },
   data() {
     return {
       showUploadForm: false, // 是否显示上传表单
@@ -89,6 +82,12 @@ export default {
       worksList: [],
       loading: false, // 加载状态
     };
+  },
+  created() {
+    // 检查登录状态，未登录则跳转到 Awards 页面
+    if (!isLoggedIn()) {
+      this.$router.push('/Awards');
+    }
   },
   mounted() {
     this.loadWorks();

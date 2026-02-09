@@ -64,10 +64,10 @@
               <div v-if="image" class="image-preview">
                 <img :src="image" alt="" />
                 <div class="image-actions">
-                  <a-icon type="delete" @click="removeImage(index)" />
+                  <a-icon type="delete" @click.stop="removeImage(index)" />
                 </div>
               </div>
-              <div v-else class="image-placeholder" @click="triggerImageUpload(index)">
+              <div v-else class="image-placeholder" @click.stop="triggerImageUpload(index)">
                 <a-icon type="plus" />
                 <div class="placeholder-text">点击上传图片</div>
               </div>
@@ -108,11 +108,14 @@
           </a-form-model-item>
 
           <a-form-model-item label="地区" prop="region">
-            <a-input 
-              v-model="form.region" 
-              placeholder="请输入地区" 
+            <a-cascader
+              v-model="regionValue"
+              :options="regionOptions"
+              placeholder="请选择省市"
               size="large"
               :disabled="viewMode"
+              @change="handleRegionChange"
+              :show-search="{ filter: regionFilter }"
             />
           </a-form-model-item>
 
@@ -148,7 +151,7 @@
               type="primary" 
               size="large" 
               class="submit-button"
-              @click="handleSubmit"
+              @click.stop="handleSubmit"
               :loading="uploading"
             >
               {{ editingWork ? '更新' : '上传' }}
@@ -163,6 +166,7 @@
 <script>
 import { uploadImage, uploadWork } from '@/api/artwork';
 import { getLoginInfo } from '@/utils/auth';
+import { provinceAndCityData } from 'element-china-area-data';
 
 export default {
   name: 'UploadWorkForm',
@@ -182,6 +186,8 @@ export default {
     return {
       uploading: false,
       uploadImages: [null, null, null], // 最多3张图片
+      regionValue: [], // 省市级联选中值
+      regionOptions: [], // 省市级联数据，从库中获取
       form: {
         name: "",
         author: "",
@@ -227,6 +233,10 @@ export default {
       },
     };
   },
+  created() {
+    // 初始化省市数据
+    this.initRegionData();
+  },
   watch: {
     editingWork: {
       handler(newVal) {
@@ -240,6 +250,18 @@ export default {
     },
   },
   methods: {
+    // 初始化省市数据
+    initRegionData() {
+      // 将 element-china-area-data 的数据格式转换为 Ant Design Cascader 需要的格式
+      this.regionOptions = provinceAndCityData.map(province => ({
+        value: province.label,
+        label: province.label,
+        children: province.children ? province.children.map(city => ({
+          value: city.label,
+          label: city.label,
+        })) : [],
+      }));
+    },
     // 格式化时间，只显示日期部分
     formatDate(dateString) {
       if (!dateString) return '';
@@ -260,6 +282,18 @@ export default {
         agreement: false,
       };
       
+      // 解析地区字符串为级联选择器的值
+      if (work.region) {
+        const regionParts = work.region.split('-');
+        if (regionParts.length >= 2) {
+          this.regionValue = [regionParts[0], regionParts[1]];
+        } else {
+          this.regionValue = [];
+        }
+      } else {
+        this.regionValue = [];
+      }
+      
       // 加载作品图片 - 优先使用pics字段（接口协议），兼容images字段
       const images = work.pics || work.images || [];
       this.uploadImages = [null, null, null]; // 重置图片数组
@@ -269,15 +303,27 @@ export default {
         }
       });
     },
+    // 处理地区选择变化
+    handleRegionChange(value) {
+      if (value && value.length === 2) {
+        this.form.region = value.join('-');
+      } else {
+        this.form.region = '';
+      }
+    },
+    // 地区搜索过滤
+    regionFilter(inputValue, path) {
+      return path.some(option => option.label.toLowerCase().indexOf(inputValue.toLowerCase()) > -1);
+    },
     // 返回
     handleBack() {
       // 检查是否有未保存的更改
       const hasUnsavedImages = this.uploadImages.some(img => img !== null);
-      const hasFormData = this.form.name || this.form.author || this.form.region || 
+      const hasFormData = this.form.title || this.form.author || this.form.region || 
                           this.form.type || this.form.description;
       
-      // 如果有未保存的内容且不是查看模式，提示用户
-      if (!this.viewMode && (hasUnsavedImages || hasFormData)) {
+      // 如果有未保存的内容且不是查看模式且不是编辑模式，提示用户
+      if (!this.viewMode && !this.editingWork && (hasUnsavedImages || hasFormData)) {
         this.$confirm({
           title: '确认返回',
           content: '您有未保存的内容，确定要返回吗？',
@@ -413,6 +459,7 @@ export default {
         this.$refs.uploadForm.resetFields();
       }
       this.uploadImages = [null, null, null];
+      this.regionValue = [];
       this.form = {
         title: "",
         author: "",
@@ -661,15 +708,25 @@ export default {
 
           .ant-input,
           .ant-input-number,
-          .ant-select {
+          .ant-select,
+          .ant-cascader {
             font-size: 1.5rem;
             border-radius: 0.8rem;
           }
 
           .ant-input-lg,
-          .ant-input-number-lg {
+          .ant-input-number-lg,
+          .ant-cascader-picker-lg {
             height: 4.5rem;
             font-size: 1.5rem;
+          }
+
+          .ant-cascader-picker {
+            width: 100%;
+            
+            .ant-cascader-picker-label {
+              font-size: 1.5rem;
+            }
           }
 
           textarea.ant-input {
@@ -827,14 +884,22 @@ export default {
 
             .ant-input,
             .ant-input-number,
-            .ant-select {
+            .ant-select,
+            .ant-cascader {
               font-size: 4rem;
             }
 
             .ant-input-lg,
-            .ant-input-number-lg {
+            .ant-input-number-lg,
+            .ant-cascader-picker-lg {
               height: 8rem;
               font-size: 4rem;
+            }
+
+            .ant-cascader-picker {
+              .ant-cascader-picker-label {
+                font-size: 4rem;
+              }
             }
 
             textarea.ant-input {

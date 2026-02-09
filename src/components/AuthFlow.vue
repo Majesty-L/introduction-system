@@ -359,7 +359,6 @@ export default {
 
       try {
         await sendRegisterCode(this.registerForm.email);
-        this.$message.success('验证码已发送到您的邮箱！');
         
       } catch (error) {
         console.error('发送验证码失败:', error);
@@ -457,7 +456,6 @@ export default {
 
       try {
         await sendResetCode(this.forgotForm.email);
-        this.$message.success('验证码已发送到您的邮箱！');
         
       } catch (error) {
         console.error('发送验证码失败:', error);
