@@ -709,16 +709,21 @@ export default {
 
       .custom-input {
         border-radius: 2.8rem;
-        border: 2px solid #ff9800;
+        border: 2px solid #ff9800 !important;
         font-size: 1.5rem;
         padding: 1.4rem 2.4rem;
         height: 5.6rem;
         background: #ffffff;
+        transition: box-shadow 0.3s ease;
 
-        &:focus,
         &:hover {
-          border-color: #ff9800;
+          border-color: #ff9800 !important;
+        }
+
+        &:focus {
+          border-color: #ff9800 !important;
           box-shadow: 0 0 0 2px rgba(255, 152, 0, 0.1);
+          outline: none;
         }
 
         &::placeholder {
@@ -728,15 +733,20 @@ export default {
 
     /deep/.ant-input-password {
       border-radius: 2.8rem;
-      border: 2px solid #ff9800;
+      border: 2px solid #ff9800 !important;
       padding: 1.4rem 2.4rem;
       height: 5.6rem;
       background: #ffffff;
+      transition: box-shadow 0.3s ease;
 
-      &:focus,
       &:hover {
-        border-color: #ff9800;
+        border-color: #ff9800 !important;
+      }
+
+      &:focus {
+        border-color: #ff9800 !important;
         box-shadow: 0 0 0 2px rgba(255, 152, 0, 0.1);
+        outline: none;
       }
 
       .ant-input {
@@ -746,10 +756,14 @@ export default {
         font-size: 1.5rem;
         background: transparent;
 
-        &:focus,
         &:hover {
+          border: none !important;
+        }
+
+        &:focus {
           border: none;
           box-shadow: none;
+          outline: none;
         }
 
         &::placeholder {
@@ -964,15 +978,29 @@ export default {
         height: 11rem;
         padding: 2rem 6rem;
         border-radius: 6rem;
+        border-width: 3px;
+
+        &:hover {
+          border-color: #ff9800 !important;
+        }
       }
 
       /deep/.ant-input-password {
         height: 11rem;
         padding: 2rem 6rem;
         border-radius: 6rem;
+        border-width: 3px;
+
+        &:hover {
+          border-color: #ff9800 !important;
+        }
 
         .ant-input {
           font-size: 4rem;
+
+          &:hover {
+            border: none !important;
+          }
         }
         .ant-input-suffix {
           .anticon {

@@ -355,16 +355,16 @@ export default {
           this.$message.error('请选择图片文件');
           return;
         }
-        // 验证文件大小（500KB ~ 1.8MB）
+        // 验证文件大小（500KB ~ 5MB）
         const minSize = 500 * 1024; // 500KB
-        const maxSize = 1.8 * 1024 * 1024; // 1.8MB
+        const maxSize = 5 * 1024 * 1024; // 5MB
         
         if (file.size < minSize) {
           this.$message.error('图片大小不能小于500KB');
           return;
         }
         if (file.size > maxSize) {
-          this.$message.error('图片大小不能超过1.8MB');
+          this.$message.error('图片大小不能超过5MB');
           return;
         }
         

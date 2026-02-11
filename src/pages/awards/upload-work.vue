@@ -90,6 +90,8 @@ export default {
     }
   },
   mounted() {
+    // 确保页面可以滚动（修复从登录弹窗跳转过来时body.overflow可能为hidden的问题）
+    document.body.style.overflow = '';
     this.loadWorks();
   },
   beforeDestroy() {
@@ -204,6 +206,7 @@ export default {
 .upload-work-container {
   min-height: calc(100vh - 60px);
   background: var(--grey-100, #fefefe);
+  overflow-y: auto;
 }
 
 // 列表视图样式

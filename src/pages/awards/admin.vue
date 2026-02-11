@@ -515,6 +515,8 @@ export default {
     },
   },
   mounted() {
+    // 确保页面可以滚动（修复从登录弹窗跳转过来时body.overflow可能为hidden的问题）
+    document.body.style.overflow = '';
     // 检查登录状态
     const loggedIn = sessionStorage.getItem('adminLoggedIn');
     if (loggedIn === 'true') {

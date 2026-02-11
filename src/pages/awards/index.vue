@@ -179,6 +179,8 @@ export default {
     },
   },
   mounted() {
+    // 确保页面可以滚动（修复从登录弹窗跳转过来时body.overflow可能为hidden的问题）
+    document.body.style.overflow = '';
     window.scrollTo(0, 0);
     this.loadArtworks();
     window.addEventListener("resize", this.handleResize);
