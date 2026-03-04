@@ -44,10 +44,10 @@
             </div>
             <div class="artwork-info">
               <h3 class="artwork-title">{{ artwork.title }}</h3>
-              <p class="artwork-author">{{ artwork.author }}</p>
-              <p class="artwork-author">作品介绍：</p>
-              <p class="artwork-description">{{ artwork.description }}</p>
-              <p class="artwork-time">{{ formatDate(artwork.createTime) }}</p>
+              <div class="artwork-meta">
+                <span class="artwork-author">{{ artwork.author }}</span>
+                <span class="artwork-time">{{ formatDate(artwork.createTime) }}</span>
+              </div>
             </div>
           </div>
         </div>
@@ -77,61 +77,51 @@
       :width="detailModalWidth"
       centered
       class="artwork-detail-modal"
-      :bodyStyle="{ padding: 0, maxHeight: '85vh', overflowY: 'auto' }"
+      :bodyStyle="{ padding: 0, maxHeight: '90vh', overflowY: 'auto' }"
     >
       <div class="artwork-detail" v-if="currentArtwork">
-        <!-- 作品信息 -->
-        <div class="detail-info">
-          <h2>{{ currentArtwork.title }}</h2>
-          <div class="info-grid">
-            <div class="info-item">
-              <span class="label">创作者</span>
-              <span class="value">{{ currentArtwork.author }}</span>
-            </div>
-            <div class="info-item" v-if="currentArtwork.email">
-              <span class="label">邮箱</span>
-              <span class="value">{{ currentArtwork.email }}</span>
-            </div>
-            <div class="info-item" v-if="currentArtwork.region">
-              <span class="label">地区</span>
-              <span class="value">{{ currentArtwork.region }}</span>
-            </div>
-            <div class="info-item">
-              <span class="label">创作时间</span>
-              <span class="value">{{ formatDate(currentArtwork.createTime) }}</span>
-            </div>
-            <div class="info-item full-width" v-if="currentArtwork.mediaType">
-              <span class="label">作品类型</span>
-              <span class="value">{{ currentArtwork.mediaType }}</span>
-            </div>
-          </div>
-          <div class="info-description" v-if="currentArtwork.description">
-            <div class="label">作品介绍</div>
-            <p class="value">{{ currentArtwork.description }}</p>
+        <!-- 顶部信息：标题 + 创作者/地区/时间 -->
+        <div class="detail-header">
+          <h2 class="detail-title">{{ currentArtwork.title }}</h2>
+          <div class="detail-meta">
+            <span class="meta-item">
+              <span class="meta-label">创作者</span>
+              <span class="meta-value">{{ currentArtwork.author }}</span>
+            </span>
+            <span class="meta-divider" v-if="currentArtwork.region">·</span>
+            <span class="meta-item" v-if="currentArtwork.region">
+              <span class="meta-label">地区</span>
+              <span class="meta-value">{{ currentArtwork.region }}</span>
+            </span>
+            <span class="meta-divider">·</span>
+            <span class="meta-item">
+              <span class="meta-value meta-date">{{ formatDate(currentArtwork.createTime) }}</span>
+            </span>
           </div>
         </div>
+
         <!-- 图片展示 -->
         <div
           class="detail-images"
           v-if="currentArtwork.images && currentArtwork.images.length > 0"
         >
-          <div class="images-grid">
-            <div
-              v-for="(image, index) in currentArtwork.images"
-              :key="index"
-              class="image-item"
-            >
-              <div class="image-wrapper">
-                <img 
-                  :src="image" 
-                  :alt="currentArtwork.title"
-                  @load="handleImageLoad"
-                />
-              </div>
-            </div>
+          <div
+            v-for="(image, index) in currentArtwork.images"
+            :key="index"
+            class="image-item"
+          >
+            <img 
+              :src="image" 
+              :alt="currentArtwork.title"
+            />
           </div>
         </div>
 
+        <!-- 作品介绍 -->
+        <div class="detail-description" v-if="currentArtwork.description">
+          <div class="desc-label">作品介绍</div>
+          <p class="desc-value">{{ currentArtwork.description }}</p>
+        </div>
       </div>
     </a-modal>
   </a-layout>
@@ -159,22 +149,11 @@ export default {
     };
   },
   computed: {
-    modalWidth() {
-      if (this.windowWidth <= 768) {
-        return "90%";
-      } else if (this.windowWidth <= 1024) {
-        return "70%";
-      } else {
-        return "60%";
-      }
-    },
     detailModalWidth() {
       if (this.windowWidth <= 768) {
-        return "95%";
-      } else if (this.windowWidth <= 1024) {
-        return "80%";
+        return "98%";
       } else {
-        return "900px";
+        return "90%";
       }
     },
   },
@@ -380,19 +359,18 @@ export default {
 // 上传按钮区域
 .upload-section {
   background: #fffcf2;
-  padding: 4rem 0;
+  padding: 4rem 6rem;
   display: flex;
   justify-content: center;
   align-items: center;
 
   .upload-btn {
-    height: 6rem;
-    padding: 0 3rem;
+    height: 7rem;
+    padding: 0 4rem;
     border-radius: 4rem;
     background: #FFC632;
     border: none;
-    font-size: 1.5rem;
-    font-weight: 600;
+    font-size: 2.6rem;
     color: black;
     display: flex;
     align-items: center;
@@ -411,9 +389,8 @@ export default {
     }
 
     .upload-icon {
-      width: 2rem;
-      height: 2rem;
-      margin-right: 0.5rem;
+      width: 3.4rem;
+      margin-right: 1rem;
       object-fit: contain;
     }
   }
@@ -433,8 +410,8 @@ export default {
   }
 
   .artwork-card {
-    background: #ffffff;
-    border-radius: 1rem;
+    // background: #ffffff;
+    // border-radius: 1rem;
     overflow: hidden;
     cursor: pointer;
     transition: all 0.3s;
@@ -481,42 +458,33 @@ export default {
     }
 
     .artwork-info {
-      padding: 2.4rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      padding: 1.4rem 1.6rem;
+
       .artwork-title {
         color: #2c2b2b;
         font-size: 1.5rem;
         font-weight: 600;
-        margin-bottom: 0.5rem;
+        margin-bottom: 0.6rem;
         overflow: hidden;
         text-overflow: ellipsis;
         white-space: nowrap;
       }
 
-      .artwork-author {
-        color: #2c2b2b;
-        font-size: 1.2rem;
-        font-weight: 500;
-        margin-bottom: 0.5rem;
-      }
+      .artwork-meta {
+        display: flex;
+        align-items: center;
+        gap: 1.2rem;
 
-      .artwork-description {
-        color: #666;
-        font-size: 1rem;
-        line-height: 1.5;
-        margin-bottom: 0.5rem;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        display: -webkit-box;
-        -webkit-line-clamp: 2;
-        -webkit-box-orient: vertical;
-      }
+        .artwork-author {
+          color: #666;
+          font-size: 1.2rem;
+          font-weight: 400;
+        }
 
-      .artwork-time {
-        color: #999;
-        font-size: 1rem;
+        .artwork-time {
+          color: #999;
+          font-size: 1.2rem;
+        }
       }
     }
   }
@@ -571,7 +539,7 @@ export default {
   /deep/ .ant-modal-close {
     top: 1rem;
     right: 1rem;
-    
+
     .ant-modal-close-x {
       width: 4rem;
       height: 4rem;
@@ -589,128 +557,98 @@ export default {
     }
   }
 
-    .artwork-detail {
-      .detail-images {
-        position: relative;
-        width: 100%;
-        padding: 2rem;
+  .artwork-detail {
+    background: #fff;
 
-        .images-grid {
-          display: flex;
-          flex-direction: column;
-          gap: 2rem;
+    // 顶部信息区
+    .detail-header {
+      padding: 8rem 8rem 4rem;
 
-          .image-item {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: #f5f5f5;
-            border-radius: 0.5rem;
-            overflow: hidden;
-            transition: all 0.3s ease;
-            
-            .image-wrapper {
-              width: 100%;
-              display: flex;
-              align-items: center;
-              justify-content: center;
-              padding: 1rem;
-
-              img {
-                max-width: 100%;
-                max-height: 60vh;
-                width: auto;
-                height: auto;
-                object-fit: contain;
-                display: block;
-              }
-
-              // 横向图片
-              &.landscape img {
-                width: 100%;
-                height: auto;
-              }
-
-              // 纵向图片
-              &.portrait img {
-                width: auto;
-                height: 100%;
-                max-height: 60vh;
-              }
-
-              // 正方形图片
-              &.square img {
-                width: auto;
-                height: auto;
-                max-width: 100%;
-                max-height: 60vh;
-              }
-            }
-          }
-        }
-      }
-
-    .detail-info {
-      padding: 3rem;
-      background: #fff;
-
-      h2 {
+      .detail-title {
         color: #2c2b2b;
-        font-size: 2.4rem;
+        font-size: 4rem;
         font-weight: 600;
-        margin-bottom: 2.5rem;
         line-height: 1.4;
+        margin-bottom: 1.2rem;
       }
 
-      .info-grid {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 2rem 3rem;
-        margin-bottom: 2.5rem;
+      .detail-meta {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 2rem;
 
-        .info-item {
+        .meta-item {
           display: flex;
-          flex-direction: column;
-          gap: 0.5rem;
+          align-items: center;
+          gap: 1rem;
+        }
 
-          &.full-width {
-            grid-column: 1 / -1;
-          }
+        .meta-label {
+          color: #999;
+          font-size: 2rem;
+        }
 
-          .label {
-            color: #999;
-            font-size: 1.3rem;
-            font-weight: 500;
-          }
+        .meta-value {
+          color: #2c2b2b;
+          font-size: 2rem;
+          font-weight: 500;
+        }
 
-          .value {
-            color: #2c2b2b;
-            font-size: 1.5rem;
-            font-weight: 400;
-          }
+        .meta-date {
+          color: #999;
+          font-weight: 400;
+        }
+
+        .meta-divider {
+          color: #ccc;
+          font-size: 1.6rem;
+          line-height: 1;
         }
       }
+    }
 
-      .info-description {
-        padding-top: 2rem;
-        border-top: 1px solid #f0f0f0;
+    // 图片展示区
+    .detail-images {
+      padding: 0 8rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2rem;
 
-        .label {
-          color: #999;
-          font-size: 1.3rem;
-          font-weight: 500;
-          margin-bottom: 1rem;
+      .image-item {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+
+        img {
+          width: 100%;
+          height: auto;
           display: block;
+          border-radius: 0.4rem;
         }
+      }
+    }
 
-        .value {
-          color: #2c2b2b;
-          font-size: 1.5rem;
-          line-height: 1.8;
-          text-align: justify;
-          white-space: pre-wrap;
-          word-break: break-word;
-        }
+    // 作品介绍区
+    .detail-description {
+      padding: 4rem 8rem 8rem;
+
+      .desc-label {
+        color: #999;
+        font-size: 2rem;
+        font-weight: 500;
+        margin-bottom: 1rem;
+      }
+
+      .desc-value {
+        color: #2c2b2b;
+        font-size: 2rem;
+        line-height: 1.9;
+        text-align: justify;
+        white-space: pre-wrap;
+        word-break: break-word;
+        margin: 0;
       }
     }
   }
@@ -726,16 +664,15 @@ export default {
 
     .artwork-card {
       width: 554px;
-      height: 755px;
+      height: auto;
 
       .artwork-image {
-        height: 554px;
+padding-bottom: 125%; /* 4:5 比例 */
       }
 
       .artwork-info {
-        height: 201px;
-      }
-    }
+        height: auto;
+      }    }
   }
 }
 
@@ -755,7 +692,7 @@ export default {
       .artwork-image {
         position: relative; /* 添加相对定位 */
         height: auto;
-        padding-bottom: 100%; /* 保持正方形 */
+        padding-bottom: 125%; /* 4:5 比例 */
 
         .image-slider {
           position: absolute;
@@ -815,7 +752,7 @@ export default {
       .artwork-image {
         position: relative; /* 添加相对定位 */
         height: auto;
-        padding-bottom: 100%; /* 正方形 */
+        padding-bottom: 125%; /* 4:5 比例 */
 
         .image-slider {
           position: absolute;
@@ -836,84 +773,17 @@ export default {
       }
 
       .artwork-info {
-        height: auto; /* 自适应高度 */
-        padding: 1.5rem; /* 减小内边距 */
+        height: auto;
+        padding: 1.2rem 1.4rem;
 
         .artwork-title {
           font-size: 1.3rem;
         }
 
-        .artwork-author {
-          font-size: 1.1rem;
-        }
-
-        .artwork-description {
-          font-size: 0.95rem;
-        }
-
-        .artwork-time {
-          font-size: 0.9rem;
-        }
-      }
-    }
-  }
-
-  .artwork-detail-modal {
-    .artwork-detail {
-      .detail-images {
-        .carousel-item {
-          min-height: 35rem;
-          max-height: 60vh;
-
-          .image-wrapper {
-            padding: 1.5rem;
-
-            img {
-              max-height: 60vh;
-            }
-          }
-        }
-
-        .image-counter {
-          top: 1.5rem;
-          right: 1.5rem;
-          font-size: 1.3rem;
-          padding: 0.4rem 1.2rem;
-        }
-      }
-
-      .detail-info {
-        padding: 2.5rem;
-
-        h2 {
-          font-size: 2.2rem;
-          margin-bottom: 2rem;
-        }
-
-        .info-grid {
-          gap: 1.5rem 2.5rem;
-          margin-bottom: 2rem;
-
-          .info-item {
-            .label {
-              font-size: 1.2rem;
-            }
-
-            .value {
-              font-size: 1.4rem;
-            }
-          }
-        }
-
-        .info-description {
-          padding-top: 1.5rem;
-
-          .label {
-            font-size: 1.2rem;
-          }
-
-          .value {
-            font-size: 1.4rem;
+        .artwork-meta {
+          .artwork-author,
+          .artwork-time {
+            font-size: 1.1rem;
           }
         }
       }
@@ -936,50 +806,51 @@ export default {
   }
 
   .banner {
-    height: 50rem;
+    height: 90rem;
+    background: url("../../../public/bgImg/awards_banner_mobile.webp") white top / cover no-repeat;
 
     .banner-content {
-      width: 85vw;
+      width: 90vw;
+      margin: 0 5%;
     }
 
     .banner-title {
       font-size: 8rem;
-      margin-bottom: 3rem;
+      margin-bottom: 6rem;
     }
 
     .banner-description {
-      font-size: 2rem;
+      font-size: 4rem;
       line-height: 160%;
     }
   }
 
   .upload-section {
-    padding: 6rem 0;
+    padding: 12rem 0;
 
     .upload-btn {
-      height: 6rem;
-      padding: 0 6rem;
-      font-size: 2.5rem;
-      border-radius: 3rem;
+        height: 22rem;
+        padding: 0 13rem;
+        font-size: 8rem;
+        border-radius: 11rem;
 
       .anticon {
         font-size: 3rem;
       }
 
       .upload-icon {
-        width: 3rem;
-        height: 3rem;
-        margin-right: 1rem;
+        width: 12rem;
+        margin-right: 8rem;
       }
     }
   }
 
   .artworks-container {
-    padding: 4rem 1.5rem 8rem; /* 减小左右内边距 */
+    padding: 4rem 6rem 8rem; /* 减小左右内边距 */
 
     .artworks-grid {
-      grid-template-columns: repeat(3, 1fr); /* 保持3列 */
-      gap: 1.5rem; /* 减小间距 */
+      grid-template-columns: repeat(2, 1fr); /* 手机端两列 */
+      gap: 6rem; /* 减小间距 */
     }
 
     .artwork-card {
@@ -989,7 +860,7 @@ export default {
       .artwork-image {
         position: relative; /* 添加相对定位 */
         height: auto;
-        padding-bottom: 100%; /* 正方形 */
+        padding-bottom: 125%; /* 4:5 比例 */
 
         .image-slider {
           position: absolute;
@@ -1010,27 +881,19 @@ export default {
       }
 
       .artwork-info {
-        height: auto; /* 自适应高度 */
-        padding: 1rem; /* 减小内边距 */
+        height: auto;
+        padding: 2rem 2rem;
 
         .artwork-title {
-          font-size: 1.4rem;
-          margin-bottom: 0.5rem;
+          font-size: 4rem;
+          margin-bottom: 0.4rem;
         }
 
-        .artwork-author {
-          font-size: 1.2rem;
-          margin-bottom: 0.3rem;
-        }
-
-        .artwork-description {
-          font-size: 1rem;
-          margin-bottom: 0.3rem;
-          -webkit-line-clamp: 1; /* 只显示1行 */
-        }
-
-        .artwork-time {
-          font-size: 0.9rem;
+        .artwork-meta {
+          .artwork-author,
+          .artwork-time {
+            font-size: 4rem;
+          }
         }
       }
     }
@@ -1038,92 +901,60 @@ export default {
 
   .artwork-detail-modal {
     /deep/ .ant-modal-close {
-      top: 0.5rem;
-      right: 0.5rem;
+      top: 4rem;
+      right: 4rem;
 
       .ant-modal-close-x {
-        width: 5rem;
-        height: 5rem;
-        line-height: 5rem;
-        font-size: 2.5rem;
+        width: 8rem;
+        height: 8rem;
+        line-height: 8rem;
+        font-size: 4rem;
       }
     }
 
     .artwork-detail {
-      .detail-images {
-        .carousel-item {
-          min-height: 30rem;
-          max-height: 50vh;
+      .detail-header {
+        padding: 12rem 4rem 4rem;
 
-          .image-wrapper {
-            padding: 1rem;
+        .detail-title {
+          font-size: 6rem;
+          margin-bottom: 2rem;
+        }
 
-            img {
-              max-height: 50vh;
-            }
+        .detail-meta {
+          gap: 1.5rem;
+
+          .meta-label,
+          .meta-value {
+            font-size: 4rem;
           }
-        }
 
-        .image-counter {
-          top: 1rem;
-          right: 1rem;
-          font-size: 1.8rem;
-          padding: 0.8rem 1.5rem;
-        }
-
-        /deep/ .ant-carousel .slick-dots {
-          bottom: 1.5rem;
-
-          li {
-            button {
-              height: 0.5rem;
-            }
-
-            &.slick-active button {
-              width: 3rem;
-            }
+          .meta-divider {
+            font-size: 4rem;
           }
         }
       }
 
-      .detail-info {
-        padding: 3rem 2rem;
+      .detail-images {
+        padding: 3rem 4rem;
+        gap: 3rem;
 
-        h2 {
-          font-size: 3rem;
-          margin-bottom: 2.5rem;
+        .image-item {
+          max-width: 100%;
+        }
+      }
+
+      .detail-description {
+        padding: 4rem 4rem 12rem;
+
+        .desc-label {
+          font-size: 4rem;
+          margin-bottom: 1.5rem;
         }
 
-        .info-grid {
-          grid-template-columns: 1fr; /* 单列布局 */
-          gap: 2rem;
-          margin-bottom: 2.5rem;
-
-          .info-item {
-            gap: 0.8rem;
-
-            .label {
-              font-size: 1.8rem;
-            }
-
-            .value {
-              font-size: 2rem;
-            }
-          }
-        }
-
-        .info-description {
-          padding-top: 2rem;
-
-          .label {
-            font-size: 1.8rem;
-            margin-bottom: 1.2rem;
-          }
-
-          .value {
-            font-size: 2rem;
-            line-height: 2;
-          }
+        .desc-value {
+          font-size: 4rem;
+          line-height: 2;
         }
       }
     }

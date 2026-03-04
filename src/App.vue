@@ -232,7 +232,7 @@ export default {
 
 <style lang="less" scoped>
 .content-container {
-  margin-top: 60px;
+  margin-top: 80px;
 }
 // 折叠头部导航
 .header-menu {
@@ -243,9 +243,9 @@ export default {
   align-items: center;
   justify-content: space-between;
   padding: 0 32px;
-  height: 60px;
+  height: 80px;
   .ant-menu-horizontal > .ant-menu-item {
-    padding: 0 8px;
+    padding: 0 0.5rem;
   }
   .ant-menu-horizontal > .ant-menu-item-selected > a, .ant-menu-horizontal > .ant-menu-item > a:hover {
     color: #FC8600;
@@ -280,13 +280,14 @@ export default {
 // 展开的头部导航
 @media (min-width: 961px) {
 .content-container {
-  margin-top: 6rem;
+  margin-top: 8rem;
 }
   .header-menu {
     padding: 0 11.25rem;
-    height: 6rem;
+    height: 8rem;
     .ant-menu-horizontal > .ant-menu-item {
       padding: 0 2rem;
+      font-size: 1.6rem;
     }
     .logo-wrap {
       .logo {

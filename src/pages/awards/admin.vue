@@ -45,6 +45,7 @@
         :editing-work="detailWorkData"
         :view-mode="true"
         @back="closeDetailPage"
+        @preview-image="previewImage"
       />
       
       <!-- 审核操作按钮（固定在底部） -->
@@ -85,7 +86,7 @@
               已下架
             </a-tag>
           </div>
-          
+
           <!-- 操作按钮 -->
           <div class="action-buttons">
             <!-- 待审核或审核不通过：显示通过/驳回按钮 -->
@@ -197,7 +198,7 @@
           :scroll="{ x: true }"
         >
           <template slot="cover" slot-scope="text, record">
-            <div class="table-cover" @click="previewImage(record.pics[0])">
+            <div class="table-cover">
               <img :src="record.pics[0]" alt="" />
             </div>
           </template>
@@ -223,7 +224,7 @@
               <a-icon type="close-circle" />
               审核不通过
             </a-tag>
-          </template>          
+          </template>
           <template slot="action" slot-scope="text, record">
             <div class="table-actions">
               <a-button 
@@ -262,7 +263,7 @@
           :scroll="{ x: true }"
         >
           <template slot="cover" slot-scope="text, record">
-            <div class="table-cover" @click="previewImage(record.pics[0])">
+            <div class="table-cover">
               <img :src="record.pics[0]" alt="" />
             </div>
           </template>
@@ -936,12 +937,6 @@ export default {
     height: 6rem;
     border-radius: 0.6rem;
     overflow: hidden;
-    cursor: pointer;
-    transition: all 0.3s ease;
-
-    &:hover {
-      transform: scale(1.1);
-    }
 
     img {
       width: 100%;
@@ -1001,14 +996,15 @@ export default {
     z-index: 101;
     padding: 2rem 0;
 
-    .actions-content {
-      max-width: 120rem;
-      margin: 0 auto;
-      padding: 0 3rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 2rem;
+      .actions-content {
+        max-width: 120rem;
+        margin: 0 auto;
+        padding: 0 3rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 1.5rem;
 
       .status-tags {
         display: flex;
@@ -1043,6 +1039,7 @@ export default {
           }
         }
       }
+
     }
   }
 }
@@ -1050,7 +1047,7 @@ export default {
 // 展开的头部导航
 @media (min-width: 961px) {
   .admin-sidebar {
-    top: 6rem;
+    top: 8rem;
   }
 }
 // 响应式设计 - 平板
@@ -1250,7 +1247,7 @@ export default {
     .detail-actions-bar {
       padding: 1.5rem 0;
 
-      .actions-content {
+        .actions-content {
         padding: 0 2rem;
         flex-direction: column;
         align-items: stretch;

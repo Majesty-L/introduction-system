@@ -39,6 +39,27 @@
           上传你的作品（2-3张）
         </div>
 
+        <!-- 拍摄说明（新建模式） -->
+        <div v-if="!editingWork" class="upload-guide">
+          <p class="upload-guide-text">请按照下方标准示意图拍摄并上传作品，保证画面完整、平整、清晰、端正。提交前请确认：无褶皱、无阴影、不倾斜、不裁切。规范上传有助于更好地展示与评审，感谢你的认真配合！</p>
+          <div class="upload-guide-images">
+            <img src="/awards/temp1.png" alt="示意图1" />
+            <img src="/awards/temp2.png" alt="示意图2" />
+            <img src="/awards/temp3.png" alt="示意图3" />
+            <img src="/awards/temp4.png" alt="示意图4" />
+          </div>
+        </div>
+
+        <!-- 图片预览弹窗 -->
+        <a-modal
+          v-model="previewVisible"
+          :footer="null"
+          :width="800"
+          centered
+        >
+          <img :src="previewImageUrl" style="width: 100%" alt="" />
+        </a-modal>
+
         <!-- 图片上传区域 -->
         <div class="image-upload-section">
           <!-- 查看模式：只显示已上传的图片 -->
@@ -48,8 +69,11 @@
               :key="index" 
               class="image-upload-item"
             >
-              <div class="image-preview">
+              <div class="image-preview image-preview--viewable" @click="previewImage(image)">
                 <img :src="image" alt="" />
+                <div class="image-view-mask">
+                  <a-icon type="eye" />
+                </div>
               </div>
             </div>
           </template>
@@ -185,6 +209,8 @@ export default {
   data() {
     return {
       uploading: false,
+      previewVisible: false,
+      previewImageUrl: '',
       uploadImages: [null, null, null], // 最多3张图片
       regionValue: [], // 省市级联选中值
       regionOptions: [], // 省市级联数据，从库中获取
@@ -250,6 +276,11 @@ export default {
     },
   },
   methods: {
+    // 预览图片
+    previewImage(url) {
+      this.previewImageUrl = url;
+      this.previewVisible = true;
+    },
     // 初始化省市数据
     initRegionData() {
       // 将 element-china-area-data 的数据格式转换为 Ant Design Cascader 需要的格式
@@ -608,30 +639,90 @@ export default {
         text-align: left;
       }
 
+      // 拍摄说明
+      .upload-guide {
+        margin-bottom: 3rem;
+
+        .upload-guide-text {
+          font-size: 1.4rem;
+          color: #666;
+          line-height: 1.8;
+          margin-bottom: 1.5rem;
+          padding: 1.5rem 2rem;
+          background: #fffbe6;
+          border-left: 3px solid #faad14;
+          border-radius: 0.4rem;
+        }
+
+        .upload-guide-images {
+          display: flex;
+          flex-wrap: nowrap;
+          gap: 1.2rem;
+          overflow-x: auto;
+          padding-bottom: 0.8rem;
+
+          img {
+            flex: 0 0 auto;
+            width: calc(25% - 0.9rem);
+            min-width: 12rem;
+            height: auto;
+            display: block;
+            border-radius: 0.6rem;
+            border: 1px solid #e8e8e8;
+          }
+        }
+      }
+
       // 图片上传区域
       .image-upload-section {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
+        display: flex;
+        flex-wrap: nowrap;
         gap: 2rem;
         margin-bottom: 3rem;
 
         .image-upload-item {
+          flex: 1 1 0;
+          min-width: 0;
           aspect-ratio: 1;
           border-radius: 1rem;
           overflow: hidden;
 
-          .image-preview {
-            width: 100%;
-            height: 100%;
-            position: relative;
-
-            img {
+            .image-preview {
               width: 100%;
               height: 100%;
-              object-fit: cover;
-            }
+              position: relative;
 
-            .image-actions {
+              img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+              }
+
+              &--viewable {
+                cursor: pointer;
+
+                .image-view-mask {
+                  position: absolute;
+                  inset: 0;
+                  background: rgba(0, 0, 0, 0.45);
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+                  opacity: 0;
+                  transition: opacity 0.25s ease;
+
+                  .anticon {
+                    font-size: 3rem;
+                    color: #fff;
+                  }
+                }
+
+                &:hover .image-view-mask {
+                  opacity: 1;
+                }
+              }
+
+              .image-actions {
               position: absolute;
               top: 0;
               left: 0;
@@ -843,15 +934,33 @@ export default {
           margin-bottom: 2.5rem;
         }
 
+        .upload-guide {
+          margin-bottom: 2.5rem;
+
+          .upload-guide-text {
+            font-size: 2.8rem;
+            padding: 2.5rem 3rem;
+            margin-bottom: 2.5rem;
+          }
+
+          .upload-guide-images {
+            gap: 2rem;
+
+            img {
+              width: calc(50% - 1rem);
+              min-width: 10rem;
+            }
+          }
+        }
+
         .image-upload-section {
-          display: flex;
-          flex-wrap: wrap;
+          flex-wrap: nowrap;
           gap: 1.2rem;
           margin-bottom: 2.5rem;
 
           .image-upload-item {
-            flex: 0 0 calc(50% - 0.6rem);
-            aspect-ratio: 1;
+            flex: 1 1 0;
+            min-width: 0;
 
             .image-preview {
               height: 100%;

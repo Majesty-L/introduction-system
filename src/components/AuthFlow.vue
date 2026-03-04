@@ -572,7 +572,7 @@ export default {
 <style lang="less" scoped>
 .auth-flow-overlay {
   position: fixed;
-  top: 60px;
+  top: 80px;
   left: 0;
   right: 0;
   bottom: 0;
@@ -876,7 +876,7 @@ export default {
 }
 @media (min-width: 961px) {
   .auth-flow-overlay {
-    top: 6rem;
+    top: 8rem;
     padding: 3rem 2rem;
   }
 }
